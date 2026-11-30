@@ -97,9 +97,9 @@ namespace UniversityExamSystem.Repositories
                        e.FeeAmount, e.LateFeeAmount, e.DefaultCenterId, c.CenterName AS DefaultCenterName,
                        e.Status, e.IsActive,
                        (SELECT COUNT(*) FROM dbo.ExaminationApplications ea WHERE ea.ExaminationId = e.ExaminationId) AS TotalApplicants
-                FROM dbo.Examinations e
-                JOIN dbo.AcademicYears ay ON e.AcademicYearId = ay.AcademicYearId
-                JOIN dbo.Semesters sem ON e.SemesterId = sem.SemesterId
+               FROM dbo.Examinations e
+LEFT JOIN dbo.AcademicYears ay ON e.AcademicYearId = ay.AcademicYearId
+LEFT JOIN dbo.Semesters sem ON e.SemesterId = sem.SemesterId
                 LEFT JOIN dbo.Faculties f ON e.FacultyId = f.FacultyId
                 LEFT JOIN dbo.Programs p ON e.ProgramId = p.ProgramId
                 LEFT JOIN dbo.ExaminationCenters c ON e.DefaultCenterId = c.CenterId

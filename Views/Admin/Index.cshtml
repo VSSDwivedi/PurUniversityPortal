@@ -3,12 +3,9 @@
     ViewData["Title"] = "Executive Admin Dashboard";
     Layout = "_AdminLayout";
 }
-
-<!-- Top 4 Primary KPI Cards -->
-<!-- Top 4 Primary KPI Cards -->
 <div class="row g-4 mb-4">
     <div class="col-xl-3 col-sm-6">
-        <div class="stat-card stat-blue">
+        <a asp-controller="AdminStudent" asp-action="Index" class="stat-card stat-blue stat-link">
             <div class="stat-top">
                 <div>
                     <div class="stat-title">Total Enrolled Students</div>
@@ -20,11 +17,11 @@
                 <span><i class="fa-solid fa-circle-check"></i> @Model.RegisteredStudents Verified</span>
                 <span><i class="fa-solid fa-clock"></i> @Model.PendingRegistrations Pending</span>
             </div>
-        </div>
+        </a>
     </div>
 
     <div class="col-xl-3 col-sm-6">
-        <div class="stat-card stat-green">
+        <a asp-controller="Admin" asp-action="Colleges" class="stat-card stat-green stat-link">
             <div class="stat-top">
                 <div>
                     <div class="stat-title">Affiliated Colleges</div>
@@ -36,11 +33,11 @@
                 <span><i class="fa-solid fa-layer-group"></i> @Model.TotalFaculties Faculties</span>
                 <span><i class="fa-solid fa-graduation-cap"></i> @Model.TotalPrograms Programs</span>
             </div>
-        </div>
+        </a>
     </div>
 
     <div class="col-xl-3 col-sm-6">
-        <div class="stat-card stat-orange">
+        <a asp-controller="AdminExam" asp-action="Applications" class="stat-card stat-orange stat-link">
             <div class="stat-top">
                 <div>
                     <div class="stat-title">Exam Applications</div>
@@ -52,11 +49,11 @@
                 <span><i class="fa-solid fa-circle-check"></i> @Model.ApprovedApplications Approved</span>
                 <span><i class="fa-solid fa-id-card"></i> @Model.AdmitCardsGenerated Admit Cards</span>
             </div>
-        </div>
+        </a>
     </div>
 
     <div class="col-xl-3 col-sm-6">
-        <div class="stat-card stat-purple">
+        <a asp-controller="AdminResult" asp-action="Index" class="stat-card stat-purple stat-link">
             <div class="stat-top">
                 <div>
                     <div class="stat-title">Published Results</div>
@@ -67,10 +64,9 @@
             <div class="stat-foot">
                 <span><i class="fa-solid fa-calendar-check"></i> @Model.TotalExaminations Total Exam Sessions</span>
             </div>
-        </div>
+        </a>
     </div>
-</div><!-- Secondary KPI Row -->
-<!-- Secondary KPI Row -->
+</div>
 <div class="row g-2 g-sm-3 mb-4">
     <div class="col-md-3 col-6">
         <div class="mini-stat mini-blue">
@@ -109,10 +105,7 @@
         </div>
     </div>
 </div>
-<!-- Chart.js Graphical Analytics Row -->
-<!-- Chart.js Graphical Analytics Row -->
 <div class="row g-4 mb-4">
-    <!-- Student Distribution by College -->
     <div class="col-lg-8">
         <div class="panel-card">
             <div class="panel-head head-green">
@@ -132,7 +125,6 @@
         </div>
     </div>
 
-    <!-- Enrollment by Degree -->
     <div class="col-lg-4">
         <div class="panel-card">
             <div class="panel-head head-purple">
@@ -152,9 +144,7 @@
         </div>
     </div>
 </div>
-<!-- Recent Applications & Recent Enrollments -->
 <div class="row g-4">
-    <!-- Recent Examination Applications -->
     <div class="col-lg-7">
         <div class="panel-card">
             <div class="panel-head head-blue">
@@ -223,7 +213,6 @@
         </div>
     </div>
 
-    <!-- Recent Student Enrollments -->
     <div class="col-lg-5">
         <div class="panel-card">
             <div class="panel-head head-orange">
@@ -269,7 +258,6 @@
 </div>
 @section Scripts {
     <script>
-        // College Chart
         var collegeCtx = document.getElementById('collegeChart').getContext('2d');
         var collegeChart = new Chart(collegeCtx, {
             type: 'bar',
@@ -292,7 +280,6 @@
             }
         });
 
-        // Program Chart
         var progCtx = document.getElementById('programChart').getContext('2d');
         var progChart = new Chart(progCtx, {
             type: 'doughnut',
@@ -314,7 +301,24 @@
     </script>
 }
 <style>
-    /* ===== Chart Cards ===== */
+    .stat-link {
+        display: block;
+        text-decoration: none;
+        color: inherit;
+        cursor: pointer;
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+        .stat-link:hover {
+            color: inherit;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .15);
+        }
+
+        .stat-link:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 2px;
+        }
     .head-green {
         background: linear-gradient(135deg, #0f9b8e, #1fbf75 70%, #38ef7d);
     }
@@ -366,7 +370,6 @@
             margin-bottom: 8px;
             opacity: .6;
         }
-    /* ===== Panel Cards (Applications / Enrollments) ===== */
     .panel-card {
         height: 100%;
         background: #fff;
@@ -455,7 +458,6 @@
             margin-left: 4px;
         }
 
-    /* ----- Table ----- */
     .panel-table thead th {
         background: #f6f9fd;
         color: #6c7a8c;
@@ -517,7 +519,6 @@
         color: #2a5298;
     }
 
-    /* ----- Avatar ----- */
     .avatar {
         flex-shrink: 0;
         width: 40px;
@@ -574,7 +575,6 @@
         color: #b02a37;
     }
 
-    /* ----- Review Button ----- */
     .btn-review {
         display: inline-flex;
         align-items: center;
@@ -596,7 +596,6 @@
             box-shadow: 0 6px 14px rgba(42, 82, 152, .4);
         }
 
-    /* ----- Enrollment List ----- */
     .enroll-list {
         padding: 6px 0;
     }
@@ -629,7 +628,6 @@
             text-overflow: ellipsis;
         }
 
-    /* ----- Empty State ----- */
     .empty-state {
         text-align: center;
         padding: 36px 16px !important;
@@ -643,7 +641,6 @@
             margin-bottom: 8px;
             opacity: .6;
         }
-    /* ===== Primary Gradient Stat Cards ===== */
     .stat-card {
         position: relative;
         overflow: hidden;
@@ -663,7 +660,6 @@
             transform: translateY(-5px);
             box-shadow: 0 14px 28px rgba(0, 0, 0, .22);
         }
-        /* decorative circles */
         .stat-card::before,
         .stat-card::after {
             content: "";
@@ -758,7 +754,6 @@
         background: linear-gradient(135deg, #5f2eea, #8e2de2 60%, #b44bf0);
     }
 
-    /* ===== Secondary Mini Stat Cards ===== */
     .mini-stat {
         display: flex;
         align-items: center;

@@ -16,28 +16,22 @@
 
     <title>@ViewData["Title"] - Admin Portal | Purbanchal University OEM</title>
 
-    <!-- Favicons -->
     <link href="~/images/college-logo.png" rel="icon" type="image/png" />
     <link href="~/images/college-logo.png" rel="apple-touch-icon" />
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Quicksand:wght@400;500;600;700&family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Bootstrap 5.3 & Font Awesome 6 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    <!-- Main Styles -->
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 
-    <!-- Admin UI -->
     <link rel="stylesheet" href="~/css/admin-ui.css" asp-append-version="true" />
 
     <style>
@@ -147,14 +141,8 @@
     <div class="dashboard-wrapper">
 
         <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
-
-        <!-- SIDEBAR START -->
-
         <aside id="dashboardSidebar"
                class="dashboard-sidebar no-print @(isCollegeAdmin ? "college-sidebar" : "")">
-
-            <!-- Sidebar Brand -->
-
             <div class="sidebar-brand d-flex align-items-center justify-content-between">
 
                 <div class="overflow-hidden">
@@ -188,9 +176,6 @@
                 </button>
 
             </div>
-
-            <!-- Logged In User -->
-
             <div class="p-3 bg-black bg-opacity-25 border-bottom border-secondary d-flex align-items-center gap-2">
 
                 <div class="rounded-circle bg-warning text-dark d-flex align-items-center justify-content-center"
@@ -220,15 +205,10 @@
                 </div>
 
             </div>
-
-            <!-- SIDEBAR MENU -->
-
             <ul class="nav flex-column py-2">
 
                 @if (isCollegeAdmin)
                 {
-                    <!-- COLLEGE ADMIN MENU -->
-
                     <li class="nav-item">
 
                         <a asp-controller="College"
@@ -301,8 +281,6 @@
                 }
                 else
                 {
-                    <!-- UNIVERSITY ADMIN MENU -->
-
                     <li class="nav-item">
 
                         <a asp-controller="Admin"
@@ -516,9 +494,6 @@
                 }
 
             </ul>
-
-            <!-- Logout -->
-
             <div class="p-3 border-top border-secondary mt-auto">
 
                 <form asp-controller="Account"
@@ -540,14 +515,7 @@
             </div>
 
         </aside>
-
-        <!-- SIDEBAR END -->
-        <!-- MAIN CONTENT START -->
-
         <div class="dashboard-content">
-
-            <!-- TOPBAR START -->
-
             <div class="dashboard-topbar d-flex justify-content-between align-items-center mb-4 no-print bg-white p-3 rounded-3 shadow-sm border flex-wrap gap-2">
 
                 <div class="d-flex align-items-center gap-2 gap-sm-3 min-w-0">
@@ -581,19 +549,12 @@
                         </small>
 
                     </div>
-
                 </div>
-
-
-                <!-- TOPBAR BUTTONS -->
-
                 <div class="d-flex align-items-center gap-2 flex-wrap">
 
                     @if (isCollegeAdmin)
                     {
-                        <!-- College Admin Buttons -->
-
-                        <a asp-controller="CollegeStudent"
+                        <a asp-controller="AdminStudent"
                            asp-action="Index"
                            class="badge bg-warning text-dark text-decoration-none py-2 px-3">
 
@@ -603,7 +564,7 @@
 
                         </a>
 
-                        <a asp-controller="CollegeMarks"
+                        <a asp-controller="AdminMarks"
                            asp-action="Index"
                            class="badge bg-info text-dark text-decoration-none py-2 px-3">
 
@@ -615,19 +576,13 @@
                     }
                     else
                     {
-                        <!-- University Admin Buttons -->
-
                         <a asp-controller="AdminStudent"
                            asp-action="Index"
                            asp-route-status="Pending"
                            class="badge bg-warning text-dark text-decoration-none py-2 px-3">
-
                             <i class="fa-solid fa-user-clock me-1"></i>
-
                             <span class="d-none d-md-inline">Pending </span>Registrations
-
-                        </a>
-
+                       </a>
                         <a asp-controller="AdminExam"
                            asp-action="Applications"
                            asp-route-status="Pending"
@@ -639,13 +594,8 @@
 
                         </a>
                     }
-
                 </div>
-
             </div>
-
-            <!-- TOPBAR END -->
-            <!-- SUCCESS MESSAGE -->
             @if (TempData["SuccessMessage"] != null)
             {
                 <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
@@ -661,9 +611,6 @@
 
                 </div>
             }
-
-
-            <!-- ERROR MESSAGE -->
             @if (TempData["ErrorMessage"] != null)
             {
                 <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
@@ -679,9 +626,6 @@
 
                 </div>
             }
-
-
-            <!-- INFO MESSAGE -->
             @if (TempData["InfoMessage"] != null)
             {
                 <div class="alert alert-info alert-dismissible fade show shadow-sm" role="alert">
@@ -697,29 +641,14 @@
 
                 </div>
             }
-
-
-            <!-- PAGE CONTENT -->
             @RenderBody()
 
         </div>
-
-        <!-- MAIN CONTENT END -->
-
     </div>
-
-
-    <!-- SCRIPTS -->
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-
     <script src="~/js/site.js" asp-append-version="true"></script>
-
     <script src="~/js/admin-ui.js" asp-append-version="true"></script>
-
     @await RenderSectionAsync("Scripts", required: false)
-
 </body>
 </html>

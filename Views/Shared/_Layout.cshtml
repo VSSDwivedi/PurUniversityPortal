@@ -22,8 +22,7 @@
     <link href="/assets/vendor/remixicon/remixicon.css" rel="stylesheet">
     <link href="/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
 
-    <!-- Font Awesome -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
 
     <link href="/assets/css/style.css" rel="stylesheet">
     <style>
@@ -34,39 +33,158 @@
             clear: both;
             width: 100%;
         }
-        .header-inner-pages header#header,
+
+        /* ===== Fixed header (all pages, all screen sizes) ===== */
+        header#header,
+        header#header.fixed-top,
         header#header.header-inner-pages {
-            background: rgba(21, 34, 43, 0.95) !important;
-            padding: 10px 0;
-            position: sticky;
+            position: fixed !important;
             top: 0;
-        }
-        header#header.fixed-top {
-            transition: all 0.5s;
+            left: 0;
+            right: 0;
+            width: 100%;
             z-index: 997;
+            transition: all 0.5s;
             padding: 15px 0;
         }
+
+            header#header.header-inner-pages,
+            header#header.header-scrolled {
+                background: rgba(21, 34, 43, 0.95) !important;
+                padding: 10px 0;
+            }
+
+        /* Anchor links (/#about etc.) should not hide under the fixed header */
+        html {
+            scroll-padding-top: 80px;
+        }
+
+        html, body {
+            overflow-x: clip; /* 'clip' instead of 'hidden' keeps fixed elements working */
+        }
+
+        /* ===== Mobile menu toggle ===== */
+        .mobile-nav-toggle {
+            color: #fff;
+            font-size: 30px;
+            cursor: pointer;
+            display: none;
+            line-height: 0;
+            transition: 0.5s;
+        }
+
+        @@media (max-width: 991px) {
+            header#header,
+            header#header.header-inner-pages {
+                padding: 8px 0;
+                background: rgba(21, 34, 43, 0.95) !important;
+            }
+
+                header#header .logo img {
+                    max-height: 40px;
+                    width: auto;
+                }
+            /* hamburger visible on mobile */
+            .mobile-nav-toggle {
+                display: block !important;
+                position: relative;
+                z-index: 1000;
+            }
+            /* menu list hidden until toggle is clicked (main.js adds .navbar-mobile) */
+            .navbar ul {
+                display: none;
+            }
+
+            .navbar-mobile {
+                position: fixed;
+                overflow: hidden;
+                top: 0;
+                right: 0;
+                left: 0;
+                bottom: 0;
+                background: rgba(21, 34, 43, 0.9);
+                transition: 0.3s;
+                z-index: 999;
+            }
+
+                .navbar-mobile .mobile-nav-toggle {
+                    position: absolute;
+                    top: 15px;
+                    right: 15px;
+                }
+
+                .navbar-mobile ul {
+                    display: block;
+                    position: absolute;
+                    top: 55px;
+                    right: 15px;
+                    bottom: 15px;
+                    left: 15px;
+                    padding: 10px 0;
+                    background-color: #fff;
+                    overflow-y: auto;
+                    transition: 0.3s;
+                }
+
+                .navbar-mobile a,
+                .navbar-mobile a:focus {
+                    padding: 10px 20px;
+                    font-size: 15px;
+                    color: #15222b;
+                }
+
+                .navbar a, .navbar a:focus{
+                    justify-content:flex-start!important;
+                }
+
+                    .navbar-mobile a:hover,
+                    .navbar-mobile .active,
+                    .navbar-mobile li:hover > a {
+                        color: #dc3545 !important;
+                    }
+
+                .navbar-mobile .dropdown ul {
+                    position: static;
+                    display: none;
+                    margin: 10px 20px;
+                    padding: 10px 0;
+                    z-index: 99;
+                    opacity: 1;
+                    visibility: visible;
+                    background: #fff;
+                    box-shadow: 0px 0px 30px rgba(127, 137, 161, 0.25);
+                }
+
+                .navbar-mobile .dropdown > .dropdown-active {
+                    display: block;
+                }
+        }
+
         .popup-slider-img {
             max-height: 100vh;
             width: 870px !important;
             object-fit: fill;
             background: #fff;
         }
+
         #modalNotice .modal-dialog {
             max-width: 900px;
         }
+
         .gradesheet-table {
             width: 100%;
             border-collapse: collapse;
             margin: 15px 0;
         }
-        .gradesheet-table th, .gradesheet-table td {
-            border: 1px solid #111;
-            padding: 6px 10px;
-            font-size: 13px;
-        }
-        .gradesheet-table th {
-            background: #f1f4f9;
+
+            .gradesheet-table th, .gradesheet-table td {
+                border: 1px solid #111;
+                padding: 6px 10px;
+                font-size: 13px;
+            }
+
+            .gradesheet-table th {
+                background: #f1f4f9;
             }
 
         #modalNotice .home-popup-slider {
@@ -108,7 +226,8 @@
                     <li><a class="nav-link scrollto" href="/#about">About</a></li>
                     <li><a class="nav-link scrollto" href="/#services">Programs</a></li>
                     <li><a class="nav-link scrollto" href="/#testimonials">Message</a></li>
-                    <li class="dropdown"><a href="#"><span>Exam</span> <i class="bi bi-chevron-down"></i></a>
+                    <li class="dropdown">
+                        <a href="#"><span>Exam</span> <i class="bi bi-chevron-down"></i></a>
                         <ul>
                             <li><a href="/exam-schedule-new">Exams Schedule</a></li>
                             <li><a href="https://entrance.puexam.edu.np/examregistration/" target="_blank">Exam Form</a></li>
@@ -116,7 +235,8 @@
                         </ul>
 
                     </li>
-                    <li class="dropdown"><a href="#"><span>Results</span> <i class="bi bi-chevron-down"></i></a>
+                    <li class="dropdown">
+                        <a href="#"><span>Results</span> <i class="bi bi-chevron-down"></i></a>
                         <ul>
                             <li><a href="/find-results_new">Find Result</a></li>
                             <li><a href="/college-login-new">College Login</a></li>
@@ -127,7 +247,7 @@
                     <li><a class="nav-link scrollto" href="/#notices">Notice</a></li>
                     <li><a class="nav-link scrollto" href="/downloads-new">Downloads</a></li>
                     <li><a class="nav-link scrollto" href="/download/pu_nagarik_wada_1790751488.pdf" target="_blank">Citizen Charter</a></li>
-                   @*  @if (User.Identity?.IsAuthenticated == true)
+                    @*  @if (User.Identity?.IsAuthenticated == true)
                     {
                         <li class="dropdown"><a href="#" class="text-warning"><span><i class="fa fa-user me-1"></i> @User.Identity.Name</span> <i class="bi bi-chevron-down"></i></a>
                             <ul>
@@ -159,13 +279,13 @@
                     }
                     else
                     { *@
-                        <li class="d-none d-lg-inline-block">
-                            <a href="/college-login-new" class="btn btn-sm btn-outline-warning py-1 px-2 text-warning ms-2" style="font-size: 12px; border-radius: 4px;">Login</a>
-                        </li>
-                       @*  <li class="d-lg-none mt-2 px-3">
-                            <a href="/college-login-new" class="btn btn-warning text-dark fw-bold w-100 text-center py-2" style="font-size: 13px; border-radius: 6px;"><i class="fa fa-right-to-bracket me-2"></i> Portal Login</a>
-                        </li>
-                    } *@
+                    <li class="d-none d-lg-inline-block">
+                        <a href="/college-login-new" class="btn btn-sm btn-outline-warning py-1 px-2 text-warning ms-2" style="font-size: 12px; border-radius: 4px;">Login</a>
+                    </li>
+                    <li class="d-lg-none mt-2 px-3">
+                        <a href="/college-login-new" class="btn btn-warning text-dark fw-bold w-100 text-center py-2" style="font-size: 13px; border-radius: 6px;"><i class="fa fa-right-to-bracket me-2"></i> Login</a>
+                    </li>
+                    @* } *@
                 </ul>
 
                 <i class="bi bi-list mobile-nav-toggle"></i>
@@ -352,7 +472,17 @@
 
     <script>
         $(document).ready(function() {
-         
+
+            // Keep content below the fixed header on inner pages
+            function setHeaderOffset() {
+                var h = $('#header').outerHeight() || 0;
+                if ($('#header').hasClass('header-inner-pages')) {
+                    $('body').css('padding-top', h + 'px');
+                }
+            }
+            setHeaderOffset();
+            $(window).on('resize load', setHeaderOffset);
+
             if (false) $(".nav-open").click(function () {
                 $(this).hide();
                 $('#header').removeClass('hide-nav-header');

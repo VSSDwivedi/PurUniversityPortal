@@ -12,7 +12,7 @@ namespace UniversityExamSystem.Repositories
         Task<Result?> SearchResultAsync(string searchTerm, int? examId = null);
         Task<Result?> GetResultByIdAsync(int resultId);
         Task<Result?> GetResultByStudentAndExamAsync(int studentId, int examId);
-        Task<List<Result>> GetResultsByExamAsync(int examId, int? collegeId = null, int? programId = null);
+        Task<List<Result>> GetResultsByExamAsync(int? examId = null, int? collegeId = null, int? programId = null);
         Task<List<Result>> GetStudentResultsHistoryAsync(int studentId);
         Task<DataTable> ExportResultsToDataTableAsync(int examId, int? collegeId = null, int? programId = null);
     }
@@ -132,33 +132,38 @@ namespace UniversityExamSystem.Repositories
             }
             return result;
         }
-
-        public async Task<List<Result>> GetResultsByExamAsync(int examId, int? collegeId = null, int? programId = null)
+        public async Task<List<Result>> GetResultsByExamAsync(int? examId = null, int? collegeId = null, int? programId = null)
         {
             var sql = @"
-                SELECT r.ResultId, r.ExaminationId, e.ExamName, e.ExamCode, e.StartDate AS ExamDate,
-                       r.StudentId, s.FullName AS StudentName, r.RegistrationNumber, r.RollNumber,
-                       s.PhotoUrl, p.ProgramName, p.ProgramCode, c.CollegeName, c.CollegeCode,
-                       sem.SemesterName, r.TotalMarksObtained, r.TotalFullMarks, r.TotalCreditHours,
-                       r.Percentage, r.SGPA, r.CGPA, r.ResultStatus, r.FailedSubjectCount,
-                       r.IsPublished, r.PublishedDate, gs.GradeSheetNumber, gs.IssueDate AS GradeSheetIssueDate,
-                       gs.QrCodeHash AS GradeSheetQrCode
-                FROM dbo.Results r
-                JOIN dbo.Examinations e ON r.ExaminationId = e.ExaminationId
-                JOIN dbo.Students s ON r.StudentId = s.StudentId
-                JOIN dbo.Programs p ON r.ProgramId = p.ProgramId
-                JOIN dbo.Colleges c ON r.CollegeId = c.CollegeId
-                JOIN dbo.Semesters sem ON r.SemesterId = sem.SemesterId
-                LEFT JOIN dbo.StudentGradeSheets gs ON r.ResultId = gs.ResultId
-                WHERE r.ExaminationId = @ExamId";
+        SELECT r.ResultId, r.ExaminationId, e.ExamName, e.ExamCode, e.StartDate AS ExamDate,
+               r.StudentId, s.FullName AS StudentName, r.RegistrationNumber, r.RollNumber,
+               s.PhotoUrl, p.ProgramName, p.ProgramCode, c.CollegeName, c.CollegeCode,
+               sem.SemesterName, r.TotalMarksObtained, r.TotalFullMarks, r.TotalCreditHours,
+               r.Percentage, r.SGPA, r.CGPA, r.ResultStatus, r.FailedSubjectCount,
+               r.IsPublished, r.PublishedDate, gs.GradeSheetNumber, gs.IssueDate AS GradeSheetIssueDate,
+               gs.QrCodeHash AS GradeSheetQrCode
+        FROM dbo.Results r
+        JOIN dbo.Examinations e ON r.ExaminationId = e.ExaminationId
+        LEFT JOIN dbo.Students s ON r.StudentId = s.StudentId
+        LEFT JOIN dbo.Programs p ON r.ProgramId = p.ProgramId
+        LEFT JOIN dbo.Colleges c ON r.CollegeId = c.CollegeId
+        LEFT JOIN dbo.Semesters sem ON r.SemesterId = sem.SemesterId
+        LEFT JOIN dbo.StudentGradeSheets gs ON r.ResultId = gs.ResultId
+        WHERE 1 = 1";
 
-            var parameters = new List<SqlParameter> { new SqlParameter("@ExamId", examId) };
-            if (collegeId.HasValue)
+            var parameters = new List<SqlParameter>();
+
+            if (examId.HasValue && examId.Value > 0)
+            {
+                sql += " AND r.ExaminationId = @ExamId";
+                parameters.Add(new SqlParameter("@ExamId", examId.Value));
+            }
+            if (collegeId.HasValue && collegeId.Value > 0)
             {
                 sql += " AND r.CollegeId = @CollegeId";
                 parameters.Add(new SqlParameter("@CollegeId", collegeId.Value));
             }
-            if (programId.HasValue)
+            if (programId.HasValue && programId.Value > 0)
             {
                 sql += " AND r.ProgramId = @ProgramId";
                 parameters.Add(new SqlParameter("@ProgramId", programId.Value));
@@ -167,6 +172,40 @@ namespace UniversityExamSystem.Repositories
 
             return await _db.ExecuteReaderListAsync(sql, MapResult, CommandType.Text, parameters.ToArray());
         }
+        /* public async Task<List<Result>> GetResultsByExamAsync(int examId, int? collegeId = null, int? programId = null)
+         {
+             var sql = @"
+                 SELECT r.ResultId, r.ExaminationId, e.ExamName, e.ExamCode, e.StartDate AS ExamDate,
+                        r.StudentId, s.FullName AS StudentName, r.RegistrationNumber, r.RollNumber,
+                        s.PhotoUrl, p.ProgramName, p.ProgramCode, c.CollegeName, c.CollegeCode,
+                        sem.SemesterName, r.TotalMarksObtained, r.TotalFullMarks, r.TotalCreditHours,
+                        r.Percentage, r.SGPA, r.CGPA, r.ResultStatus, r.FailedSubjectCount,
+                        r.IsPublished, r.PublishedDate, gs.GradeSheetNumber, gs.IssueDate AS GradeSheetIssueDate,
+                        gs.QrCodeHash AS GradeSheetQrCode
+               FROM dbo.Results r
+ JOIN dbo.Examinations e ON r.ExaminationId = e.ExaminationId
+ LEFT JOIN dbo.Students s ON r.StudentId = s.StudentId
+ LEFT JOIN dbo.Programs p ON r.ProgramId = p.ProgramId
+ LEFT JOIN dbo.Colleges c ON r.CollegeId = c.CollegeId
+ LEFT JOIN dbo.Semesters sem ON r.SemesterId = sem.SemesterId
+ LEFT JOIN dbo.StudentGradeSheets gs ON r.ResultId = gs.ResultId
+ WHERE r.ExaminationId = @ExamId";
+
+             var parameters = new List<SqlParameter> { new SqlParameter("@ExamId", examId) };
+             if (collegeId.HasValue && collegeId.Value > 0)
+             {
+                 sql += " AND r.CollegeId = @CollegeId";
+                 parameters.Add(new SqlParameter("@CollegeId", collegeId.Value));
+             }
+             if (programId.HasValue)
+             {
+                 sql += " AND r.ProgramId = @ProgramId";
+                 parameters.Add(new SqlParameter("@ProgramId", programId.Value));
+             }
+             sql += " ORDER BY r.RollNumber";
+
+             return await _db.ExecuteReaderListAsync(sql, MapResult, CommandType.Text, parameters.ToArray());
+         }*/
 
         public async Task<List<Result>> GetStudentResultsHistoryAsync(int studentId)
         {

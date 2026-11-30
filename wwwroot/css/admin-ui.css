@@ -1,13 +1,4 @@
-﻿/* =====================================================================
-   admin-ui.css  —  Purbanchal University OEM, common admin styling
-   Path: wwwroot/css/admin-ui.css   (site.css ke BAAD load karna)
-   Kaam: .custom-card, .card-header-custom, filter bar, table, badge,
-         button, form, pagination, mobile cards — sab admin pages pe
-         bina kisi extra class ke lagta hai.
-   ===================================================================== */
-
-/* ---------- Tokens ---------- */
-.dashboard-wrapper {
+﻿.dashboard-wrapper {
     --ui-navy: #0b2a5b;
     --ui-blue: #003980;
     --ui-gold: #f2b705;
@@ -20,14 +11,11 @@
     --ui-radius: 10px;
     --ui-radius-sm: 8px;
     --ui-shadow: 0 1px 2px rgba(11, 42, 91, .06);
-    /* Bootstrap ke primary ko university blue bana do */
     --bs-primary: #003980;
     --bs-primary-rgb: 0, 57, 128;
     --bs-link-color: #003980;
     --bs-link-hover-color: #0b2a5b;
 }
-
-/* ---------- Page ---------- */
 .dashboard-content {
     background: var(--ui-paper);
     color: var(--ui-ink);
@@ -36,9 +24,10 @@
 
     .dashboard-content .text-primary {
         color: var(--ui-blue) !important;
+
+        font-size:15px;
     }
 
-/* ---------- Topbar ---------- */
 .dashboard-topbar {
     border-color: var(--ui-line) !important;
     border-radius: var(--ui-radius) !important;
@@ -50,7 +39,6 @@
         letter-spacing: -.01em;
     }
 
-/* ---------- Card ---------- */
 .custom-card {
     background: #fff;
     border: 1px solid var(--ui-line);
@@ -59,7 +47,6 @@
     box-shadow: var(--ui-shadow) !important;
 }
 
-    /* ---------- Card header ---------- */
     .custom-card .card-header-custom {
         display: flex;
         flex-wrap: wrap;
@@ -118,7 +105,6 @@
         color: #fff;
     }
 
-/* ---------- Filter strip (card ke andar ka bg-light block) ---------- */
 .custom-card > .bg-light,
 .custom-card > form.bg-light {
     background: var(--ui-paper) !important;
@@ -126,7 +112,6 @@
     padding: 1rem 1.25rem !important;
 }
 
-/* ---------- Forms ---------- */
 .dashboard-content .form-label {
     font-weight: 600;
     color: var(--ui-ink);
@@ -162,7 +147,6 @@
     color: #f32a3d !important;
 }
 
-/* ---------- Buttons ---------- */
 .dashboard-content .btn {
     border-radius: var(--ui-radius-sm);
     font-weight: 600;
@@ -246,7 +230,6 @@
     background: #fff;
 }
 
-/* Focus: keyboard users ko saaf dikhe */
 .dashboard-content .btn:focus-visible,
 .dashboard-content a:focus-visible,
 .dashboard-content .form-control:focus-visible,
@@ -255,7 +238,6 @@
     outline-offset: 2px;
 }
 
-/* ---------- Tables ---------- */
 .custom-card .table {
     margin-bottom: 0;
     --bs-table-bg: transparent;
@@ -288,7 +270,6 @@
     --bs-table-accent-bg: transparent;
 }
 
-/* Actions wala cell (text-end): buttons ek line mein, wrap nahi */
 .custom-card .table td.text-end {
     white-space: nowrap;
     width: 1%;
@@ -302,14 +283,12 @@
         white-space: nowrap;
     }
 
-/* Empty row (colspan wala cell) */
 .custom-card .table tbody td[colspan] {
     text-align: center;
     padding: 3rem 1rem;
     color: var(--ui-muted);
 }
 
-/* ---------- Badges: soft tint, ek jaisa look ---------- */
 .dashboard-content .badge {
     font-weight: 600;
     border-radius: 6px;
@@ -352,12 +331,10 @@
         color: var(--ui-ink) !important;
     }
 
-/* ---------- Alerts ---------- */
 .dashboard-content .alert {
     border-radius: var(--ui-radius-sm);
 }
 
-/* ---------- Pagination ---------- */
 .dashboard-content .pagination .page-link {
     color: var(--ui-blue);
     border-color: var(--ui-line);
@@ -371,7 +348,6 @@
     color: #fff;
 }
 
-/* ---------- Sidebar: current page highlight (admin-ui.js active class lagata hai) ---------- */
 .dashboard-sidebar .nav-link.active {
     background: rgba(255, 255, 255, .09);
     box-shadow: inset 3px 0 0 var(--ui-gold);
@@ -382,9 +358,6 @@
     .dashboard-sidebar .nav-link.active i {
         color: var(--ui-gold);
     }
-
-/* ---------- Mobile / tablet: har table row ek stacked card ----------
-   admin-ui.js har cell pe data-label lagata hai (header ke text se). */
 @media (max-width: 991.98px) {
     .custom-card .table thead {
         display: none;
@@ -445,7 +418,6 @@
             }
 }
 
-/* ---------- Print ---------- */
 @media print {
     .custom-card {
         box-shadow: none !important;
