@@ -111,25 +111,21 @@ namespace UniversityExamSystem.Controllers
 
             ViewBag.GradeScales = await _academicRepo.GetGradeScalesAsync();
             ViewBag.Settings = await _settingsRepo.GetAllSettingsAsync();
-            ViewBag.StudentPhoto = result.PhotoUrl; // jis property mein "/uploads/students/xxx.jpeg" aa raha hai
+            ViewBag.StudentPhoto = result.PhotoUrl; 
             return View(result);
         }
         public async Task<IActionResult> ProvisionalCertificate(int id)
         {
-            // GradeSheet action me jo method result laane ke liye use hua hai wahi yahan lagayein
             var result = await _resultRepo.GetResultByIdAsync(id);
             if (result == null) return NotFound();
 
             if (result.ResultStatus != "Passed")
                 return BadRequest("Provisional certificate is issued only to passed candidates.");
-
-            // College admin sirf apne college ka certificate dekh sake
             var userType = User.FindFirst("UserType")?.Value;
             if (string.Equals(userType, "CollegeAdmin", StringComparison.OrdinalIgnoreCase))
             {
                 if (!int.TryParse(User.FindFirst("CollegeId")?.Value, out var myCollegeId)) return Forbid();
-                // result me CollegeId property ho to compare karein:
-                // if (result.CollegeId != myCollegeId) return Forbid();
+               
             }
 
             var exam = await _examRepo.GetExaminationByIdAsync(result.ExaminationId); // property name check karein

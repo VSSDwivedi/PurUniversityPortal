@@ -145,20 +145,15 @@
     ViewData["Title"] = "Bulk Academic Transcripts - " + (exam?.ExamName ?? "Examination");
     Layout = null;
     var gradeScales = ViewBag.GradeScales as List<GradeScale> ?? new List<GradeScale>();
-
-    // ---- Optional values (set from controller via ViewBag if you have them) ----
-    var photos = ViewBag.StudentPhotos as Dictionary<string, string>;   // key = RollNumber, value = photo url (optional)
-    string faculty = ViewBag.Faculty as string ?? "";          // e.g. "MEDICAL AND ALLIED SCIENCES"
-    string duration = ViewBag.CourseDuration as string ?? "";   // e.g. "3 ACADEMIC YEARS"
+    var photos = ViewBag.StudentPhotos as Dictionary<string, string>;  
+    string faculty = ViewBag.Faculty as string ?? "";        
+    string duration = ViewBag.CourseDuration as string ?? "";  
     string startYear = ViewBag.StartYear as string ?? "";
     string endYear = ViewBag.EndYear as string ?? "";
-    string serialNo = ViewBag.SerialNo as string ?? "";         // red number at top-right
-
-    // ---- Marking rules used to print Full / Pass marks columns (change if needed) ----
+    string serialNo = ViewBag.SerialNo as string ?? "";       
     const double IntFull = 40, ExtFull = 60, PractFull = 100;
-    const double PassPct = 0.5;          // pass % for Int. Asst & Final
-    const double PractPassPct = 0.6;     // pass % for practicum-only subjects
-
+    const double PassPct = 0.5;         
+    const double PractPassPct = 0.6;   
     string Fmt(double v) => v % 1 == 0 ? v.ToString("00") : v.ToString("0.0");
     string FmtBig(double v) => v % 1 == 0 ? v.ToString("0") : v.ToString("0.0");
 }
@@ -169,7 +164,6 @@
     <title>Bulk Academic Transcripts - @(exam?.ExamName) - Purbanchal University</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    @* <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" /> *@
     <style>
         @@page {
             size: A4 portrait;
@@ -187,8 +181,6 @@
             font-family: Arial, Helvetica, sans-serif;
             color: #000;
         }
-
-        /* ===== OUTER BORDER - real border from the original transcript, embedded in code (no image file needed) ===== */
         .sheet {
             width: 210mm;
             min-height: 297mm;
@@ -212,7 +204,6 @@
             background-color: #fff;
             background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='22'%3E%3Ctext x='0' y='15' font-family='Arial' font-weight='bold' font-size='11' fill='%23000' fill-opacity='.07'%3E%7C PURBANCHAL UNIVERSITY %7C PURBANCHAL UNIVERSITY %7C PURBANCHAL UNIVERSITY%3C/text%3E%3C/svg%3E");
         }
-        /* Seal (mohar) behind the header text */
         .seal {
             position: absolute;
             left: 47%;
@@ -240,8 +231,6 @@
             position: relative;
             z-index: 2;
         }
-
-        /* ===== HEADER ===== */
         .issue-no {
             position: absolute;
             left: 4mm;
@@ -253,7 +242,6 @@
         }
 
             .issue-no span {
-                /* font-family: 'Brush Script MT', cursive; */
                 font-size: 17px;
                 font-style: normal;
                 margin-left: 4px;
@@ -305,7 +293,6 @@
         }
 
         .t-office {
-            /* font-family: 'Times New Roman', serif; */
             font-weight: 800;
             font-size: 20px;
             letter-spacing: .5px;
@@ -320,7 +307,6 @@
         }
 
         .t-trans {
-            /* font-family: Georgia, 'Times New Roman', serif; */
             font-weight: 900;
             font-size: 30px;
             letter-spacing: 2px;
@@ -346,8 +332,6 @@
                 height: 100%;
                 object-fit: cover;
             }
-
-        /* ===== STUDENT DETAILS BOX ===== */
         .info-box {
             border: 1.5px solid #000;
             border-radius: 12px;
@@ -378,8 +362,6 @@
             font-weight: bold;
             text-transform: uppercase;
         }
-
-        /* ===== MARKS TABLE ===== */
         .marks {
             width: 100%;
             border-collapse: collapse;
@@ -417,7 +399,6 @@
             .marks td.s {
                 text-align: left;
                 font-weight: 500;
-                /* font-family: 'Arial Narrow', Arial, sans-serif; */
                 text-transform: uppercase;
                 border-top: 0;
                 border-bottom: 0;
@@ -444,8 +425,6 @@
                 border-bottom: 0;
                 height: 6px;
             }
-
-        /* ===== BOTTOM BOXES ===== */
         .bottom {
             display: flex;
             margin-top: 2mm;
@@ -529,8 +508,6 @@
                 text-align: center;
                 font-weight: bold;
             }
-
-        /* ===== FOOTER ===== */
         .footer {
             display: flex;
             justify-content: space-between;
@@ -593,7 +570,6 @@
 
     @foreach (var r in Model)
     {
-        // ---- per-student totals ----
         double tIntFull = 0, tFinFull = 0, tIntPass = 0, tFinPass = 0, tIntObt = 0, tFinObt = 0, tTotObt = 0;
         foreach (var d in r.Details)
         {
@@ -613,19 +589,15 @@
         string passedYear = issueDate.Year.ToString();
         string photoUrl = null;
         if (photos != null && r.RollNumber != null) { photos.TryGetValue(r.RollNumber, out photoUrl); }
-
         <div class="sheet">
             <div class="sheet-inner">
                 <img class="bg-logo" src="/assets/img/college-logo.png" alt="" />
                 <img class="seal" src="~/images/mohar.jpg" alt="" />
-
                 <div class="issue-no">Issue No.: <span>@(r.GradeSheetNumber ?? r.RollNumber)</span></div>
                 @if (!string.IsNullOrEmpty(serialNo))
                 {
                     <div class="serial">@serialNo</div>
                 }
-
-                <!-- HEADER -->
                 <div class="head z">
                     <div class="logo"><img src="/assets/img/college-logo.png" alt="Purbanchal University" /></div>
                     <div class="titles">
@@ -641,8 +613,6 @@
                         }
                     </div>
                 </div>
-
-                <!-- STUDENT DETAILS -->
                 <div class="info-box z">
                     <table>
                         <tr>
@@ -718,8 +688,6 @@
                         </tr>
                     </tfoot>
                 </table>*@
-
-                <!-- BOTTOM BOXES -->
                 <div class="bottom z">
                     <div class="b-left">
                         <div class="yrs">
@@ -764,8 +732,6 @@
                     </div>
                 }
                 *@
-
-                <!-- FOOTER -->
                 <div class="footer z">
                     <div>
                         Date of Issue: @issueDate.ToString("dd MMM., yyyy")
