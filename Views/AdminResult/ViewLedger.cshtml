@@ -128,7 +128,12 @@
                             <td class="text-end">
                                 <a asp-controller="Results" asp-action="GradeSheet" asp-route-id="@r.ResultId" target="_blank" class="btn btn-sm btn-outline-primary">
                                     <i class="fa-solid fa-print me-1"></i> Grade Sheet
-                                </a>
+                                </a>  @if (r.ResultStatus == "Passed")
+                                {
+                                    <a asp-controller="Results" asp-action="ProvisionalCertificate" asp-route-id="@r.ResultId" target="_blank" class="btn btn-sm btn-outline-success">
+                                        <i class="fa-solid fa-certificate me-1"></i> Provisional
+                                    </a>
+                                }
                             </td>
                         </tr>
                     }
