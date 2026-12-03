@@ -46,6 +46,7 @@ namespace UniversityExamSystem.Models
     {
         public int ProgramId { get; set; }
         public string ProgramCode { get; set; } = string.Empty;
+        public string ProgramCategory { get; set; } = string.Empty;
         public string ProgramName { get; set; } = string.Empty;
         public int FacultyId { get; set; }
         public string? FacultyName { get; set; }

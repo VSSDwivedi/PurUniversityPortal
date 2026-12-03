@@ -17,6 +17,7 @@
             <thead class="table-light">
                 <tr>
                     <th>Publish Date</th>
+                    <th>Expiry Date</th>
                     <th>Notice Title</th>
                     <th>Category</th>
                     <th>Pinned?</th>
@@ -31,6 +32,7 @@
                 {
                     <tr>
                         <td><strong>@n.PublishDate.ToString("yyyy-MM-dd")</strong></td>
+                        <td><strong>@n.ExpiryDate?.ToString("yyyy-MM-dd")</strong></td>
                         <td>
                             <div class="fw-bold text-dark">@n.Title</div>
                             <small class="text-muted">Slug: @n.Slug</small>

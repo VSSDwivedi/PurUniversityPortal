@@ -1,6 +1,7 @@
 @{
     ViewData["Title"] = "PU | Purbanchal University | Best University | Top University | Education For All";
     var notices = ViewBag.Notices as List<Notice> ?? new List<Notice>();
+    var noticeCategories = ViewBag.Categories as List<NoticeCategory> ?? new List<NoticeCategory>();
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
@@ -60,7 +61,7 @@
 
 <main id="main">
     <!-- ======= Notice Board Section ======= -->
-    <section id="notices" class="notices" style="padding-bottom:0px;">
+    @*    <section id="notices" class="notices" style="padding-bottom:0px;">
         <div class="container" data-aos="fade-up">
             <div class="section-title">
                 <h2>Notice</h2>
@@ -143,6 +144,67 @@
                 </div>
             </div>
         </div>
+    </section>*@
+   
+    <section id="notices" class="notices" style="padding-bottom:0px;">
+        <div class="container" data-aos="fade-up">
+            <div class="section-title">
+                <h2>Notice</h2>
+            </div>
+
+            <ul class="notice-nav nav nav-tabs" id="myTab" role="tablist">
+                <!-- ALL tab (always first) -->
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link notice-tab-section active" id="all-notice"
+                            data-bs-toggle="tab" data-bs-target="#all-notice-pane" type="button"
+                            role="tab" aria-controls="all-notice-pane" data-type="all-notice"
+                            aria-selected="true">
+                        ALL
+                    </button>
+                </li>
+
+                @foreach (var c in noticeCategories)
+                {
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link notice-tab-section" id="cat-tab-@c.CategoryId"
+                                data-bs-toggle="tab" data-bs-target="#cat-pane-@c.CategoryId" type="button"
+                                role="tab" aria-controls="cat-pane-@c.CategoryId" data-type="cat-@c.CategoryId"
+                                aria-selected="false">
+                            @c.CategoryName.ToUpper()
+                        </button>
+                    </li>
+                }
+            </ul>
+
+            <div class="tab-content" id="myTabContent">
+                <!-- ALL pane -->
+                <div class="tab-pane fade show active" id="all-notice-pane" role="tabpanel"
+                     aria-labelledby="all-notice" tabindex="0">
+                    <ol class="list-group list-group-numbered" id="all-notice-list">
+                        @await Html.PartialAsync("_NoticeListItems", notices)
+                    </ol>
+                </div>
+
+                @foreach (var c in noticeCategories)
+                {
+                    var catNotices = notices.Where(x => x.CategoryId == c.CategoryId).ToList();
+
+                    <div class="tab-pane fade" id="cat-pane-@c.CategoryId" role="tabpanel"
+                         aria-labelledby="cat-tab-@c.CategoryId" tabindex="0">
+                        <ol class="list-group list-group-numbered" id="cat-list-@c.CategoryId">
+                            @if (catNotices.Any())
+                            {
+                                @await Html.PartialAsync("_NoticeListItems", catNotices)
+                            }
+                            else
+                            {
+                                <li class="list-group-item text-muted">No notices in this category.</li>
+                            }
+                        </ol>
+                    </div>
+                }
+            </div>
+        </div>
     </section>
 
     <!-- ======= About Section ======= -->
@@ -170,7 +232,7 @@
     </section>
 
     <!-- ======= Our Programs Section (All 7 Faculties) ======= -->
-    <section id="services" class="services section-bg">
+@*    <section id="services" class="services section-bg">
         <div class="container" data-aos="fade-up">
             <div class="section-title">
                 <h2>Our Programs</h2>
@@ -344,7 +406,76 @@
             </div>
         </div>
     </section>
+    *@
+    @{
+        var allPrograms = (ViewBag.Programs as List<ProgramModel> ?? new List<ProgramModel>())
+        .Where(p => p.IsActive && !string.IsNullOrWhiteSpace(p.ProgramCategory))
+        .ToList();
 
+        // Category display order + icon
+        var categoryOrder = new List<(string Name, string Icon)>
+    {
+    ("Medical And Allied Sciences", "fa-sharp fa-solid fa-flask"),
+    ("Education", "fa fa-pencil"),
+    ("Science And Technology", "fa fa-rocket"),
+    ("Management", "fa fa-book"),
+    ("Law", "fa fa-balance-scale"),
+    ("Arts", "fa fa-microphone"),
+    ("Engineering", "fa fa-cogs")
+    };
+
+        // Level display order
+        var levelOrder = new[]
+        {
+    "Bachelor",
+    "Master",
+    "Master of Philosophy (M.Phil.)",
+    "Doctor of Philosophy (Ph.D.)"
+    };
+    }
+
+    <section id="services" class="services section-bg">
+        <div class="container" data-aos="fade-up">
+            <div class="section-title">
+                <h2>Our Programs</h2>
+            </div>
+
+            <div class="row" data-aos="fade-up" data-aos-delay="200">
+                @foreach (var cat in categoryOrder)
+                {
+                    var catPrograms = allPrograms
+                    .Where(p => string.Equals(p.ProgramCategory, cat.Name, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+
+                    if (!catPrograms.Any()) { continue; }
+
+                    <div class="col-md-6 mt-md-0 mb-4">
+                        <div class="program-list icon-box h-100">
+                            <i class="@cat.Icon" aria-hidden="true"></i>
+                            <h4><a href="#services">@cat.Name</a></h4>
+                            <ul class="program-data-item">
+                                @foreach (var level in levelOrder)
+                                {
+                                    var levelPrograms = catPrograms
+                                    .Where(p => string.Equals(p.DegreeLevel, level, StringComparison.OrdinalIgnoreCase))
+                                    .OrderBy(p => p.ProgramId)
+                                    .ToList();
+
+                                    if (!levelPrograms.Any()) { continue; }
+
+                                    <li class="leval-name" style="font-weight:bold; list-style-type: none; text-decoration: underline;">@level</li>
+                                    @foreach (var prog in levelPrograms)
+                                    {
+                                        <li class="list-item f-14" style="font-size:13px;">@prog.ProgramName</li>
+                                    }
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
     <!-- ======= Testimonials Section ======= -->
     <section id="testimonials" class="testimonials">
         <div class="container" data-aos="zoom-in">

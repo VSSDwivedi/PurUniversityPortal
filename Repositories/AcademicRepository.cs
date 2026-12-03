@@ -336,7 +336,7 @@ namespace UniversityExamSystem.Repositories
         public async Task<List<ProgramModel>> GetProgramsAsync()
         {
             const string sql = @"
-                SELECT p.ProgramId, p.ProgramCode, p.ProgramName, p.FacultyId, f.FacultyName,
+                SELECT p.ProgramId,p.ProgramCategory, p.ProgramCode, p.ProgramName, p.FacultyId, f.FacultyName,
                        p.DegreeLevel, p.DurationYears, p.TotalSemesters, p.TotalCredits, p.Description, p.IsActive
                 FROM dbo.Programs p
                 JOIN dbo.Faculties f ON p.FacultyId = f.FacultyId
@@ -345,6 +345,7 @@ namespace UniversityExamSystem.Repositories
             return await _db.ExecuteReaderListAsync(sql, r => new ProgramModel
             {
                 ProgramId = r.GetInt32(r.GetOrdinal("ProgramId")),
+                ProgramCategory = r.IsDBNull(r.GetOrdinal("ProgramCategory")) ? null : r.GetString(r.GetOrdinal("ProgramCategory")),
                 ProgramCode = r.GetString(r.GetOrdinal("ProgramCode")),
                 ProgramName = r.GetString(r.GetOrdinal("ProgramName")),
                 FacultyId = r.GetInt32(r.GetOrdinal("FacultyId")),
@@ -361,7 +362,7 @@ namespace UniversityExamSystem.Repositories
         public async Task<List<ProgramModel>> GetProgramsByFacultyAsync(int facultyId)
         {
             const string sql = @"
-                SELECT p.ProgramId, p.ProgramCode, p.ProgramName, p.FacultyId, f.FacultyName,
+                SELECT p.ProgramId, p.ProgramCategory,p.ProgramCode, p.ProgramName, p.FacultyId, f.FacultyName,
                        p.DegreeLevel, p.DurationYears, p.TotalSemesters, p.TotalCredits, p.Description, p.IsActive
                 FROM dbo.Programs p
                 JOIN dbo.Faculties f ON p.FacultyId = f.FacultyId
@@ -371,6 +372,7 @@ namespace UniversityExamSystem.Repositories
             return await _db.ExecuteReaderListAsync(sql, r => new ProgramModel
             {
                 ProgramId = r.GetInt32(r.GetOrdinal("ProgramId")),
+                ProgramCategory = r.IsDBNull(r.GetOrdinal("ProgramCategory")) ? null : r.GetString(r.GetOrdinal("ProgramCategory")),
                 ProgramCode = r.GetString(r.GetOrdinal("ProgramCode")),
                 ProgramName = r.GetString(r.GetOrdinal("ProgramName")),
                 FacultyId = r.GetInt32(r.GetOrdinal("FacultyId")),
@@ -387,7 +389,7 @@ namespace UniversityExamSystem.Repositories
         public async Task<ProgramModel?> GetProgramByIdAsync(int programId)
         {
             const string sql = @"
-                SELECT p.ProgramId, p.ProgramCode, p.ProgramName, p.FacultyId, f.FacultyName,
+                SELECT p.ProgramId,p.ProgramCategory, p.ProgramCode, p.ProgramName, p.FacultyId, f.FacultyName,
                        p.DegreeLevel, p.DurationYears, p.TotalSemesters, p.TotalCredits, p.Description, p.IsActive
                 FROM dbo.Programs p
                 JOIN dbo.Faculties f ON p.FacultyId = f.FacultyId
@@ -396,6 +398,7 @@ namespace UniversityExamSystem.Repositories
             return await _db.ExecuteReaderSingleAsync(sql, r => new ProgramModel
             {
                 ProgramId = r.GetInt32(r.GetOrdinal("ProgramId")),
+                ProgramCategory = r.IsDBNull(r.GetOrdinal("ProgramCategory")) ? null : r.GetString(r.GetOrdinal("ProgramCategory")),
                 ProgramCode = r.GetString(r.GetOrdinal("ProgramCode")),
                 ProgramName = r.GetString(r.GetOrdinal("ProgramName")),
                 FacultyId = r.GetInt32(r.GetOrdinal("FacultyId")),
@@ -412,13 +415,13 @@ namespace UniversityExamSystem.Repositories
         public async Task<int> AddProgramAsync(ProgramModel program)
         {
             const string sql = @"
-                INSERT INTO dbo.Programs (ProgramCode, ProgramName, FacultyId, DegreeLevel, DurationYears, TotalSemesters, TotalCredits, Description, IsActive, CreatedDate)
-                VALUES (@Code, @Name, @FacultyId, @DegreeLevel, @DurationYears, @TotalSemesters, @TotalCredits, @Description, @IsActive, GETDATE());
+                INSERT INTO dbo.Programs (ProgramCode,ProgramCategory, ProgramName, FacultyId, DegreeLevel, DurationYears, TotalSemesters, TotalCredits, Description, IsActive, CreatedDate)
+                VALUES (@Code,@ProgramCategory, @Name, @FacultyId, @DegreeLevel, @DurationYears, @TotalSemesters, @TotalCredits, @Description, @IsActive, GETDATE());
                 SELECT SCOPE_IDENTITY();";
 
             var result = await _db.ExecuteScalarAsync(sql, CommandType.Text, new[]
             {
-                new SqlParameter("@Code", program.ProgramCode),
+                new SqlParameter("@Code", program.ProgramCode), new SqlParameter("@ProgramCategory", (object?)program.ProgramCategory ?? DBNull.Value), // <-- add
                 new SqlParameter("@Name", program.ProgramName),
                 new SqlParameter("@FacultyId", program.FacultyId),
                 new SqlParameter("@DegreeLevel", program.DegreeLevel),
@@ -435,7 +438,7 @@ namespace UniversityExamSystem.Repositories
         {
             const string sql = @"
                 UPDATE dbo.Programs
-                SET ProgramCode = @Code, ProgramName = @Name, FacultyId = @FacultyId, DegreeLevel = @DegreeLevel,
+                SET ProgramCode = @Code, ProgramCategory = @ProgramCategory, ProgramName = @Name, FacultyId = @FacultyId, DegreeLevel = @DegreeLevel,
                     DurationYears = @DurationYears, TotalSemesters = @TotalSemesters, TotalCredits = @TotalCredits,
                     Description = @Description, IsActive = @IsActive, UpdatedDate = GETDATE()
                 WHERE ProgramId = @Id";
@@ -443,6 +446,7 @@ namespace UniversityExamSystem.Repositories
             var rows = await _db.ExecuteNonQueryAsync(sql, CommandType.Text, new[]
             {
                 new SqlParameter("@Code", program.ProgramCode),
+                new SqlParameter("@ProgramCategory", (object?)program.ProgramCategory ?? DBNull.Value), // <-- add
                 new SqlParameter("@Name", program.ProgramName),
                 new SqlParameter("@FacultyId", program.FacultyId),
                 new SqlParameter("@DegreeLevel", program.DegreeLevel),

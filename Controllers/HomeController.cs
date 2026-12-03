@@ -27,7 +27,7 @@ namespace UniversityExamSystem.Controllers
         public async Task<IActionResult> Index()
         {
             ViewData["ShowNoticeModal"] = true;
-            ViewBag.Notices = await _noticeRepo.GetPublicNoticesAsync(limit: 20);
+            ViewBag.Notices = await _noticeRepo.GetPublicNoticesAsync(limit: 200);
             ViewBag.Categories = await _noticeRepo.GetCategoriesAsync();
             ViewBag.ActiveExams = await _examRepo.GetActiveExaminationsAsync();
             ViewBag.Settings = await _settingsRepo.GetAllSettingsAsync();
