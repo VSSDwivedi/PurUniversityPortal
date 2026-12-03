@@ -167,6 +167,7 @@
     .dashboard-content .btn-primary:focus {
         background: #dc3545;
         border-color: #dc3545;
+        color: #FFF !important;
     }
 
 .dashboard-content .btn-outline-primary {
