@@ -67,6 +67,8 @@ namespace UniversityExamSystem.Models
         public DateTime? GradeSheetIssueDate { get; set; }
         public string? GradeSheetQrCode { get; set; }
         public string? GradeSheetQrCodeBase64 { get; set; }
+        public string? IssueNo { get; set; }
+        public string? CertificateNo { get; set; }
 
         public List<ResultDetail> Details { get; set; } = new();
     }

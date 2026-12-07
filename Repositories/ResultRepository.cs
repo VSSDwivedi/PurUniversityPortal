@@ -82,7 +82,7 @@ namespace UniversityExamSystem.Repositories
                        s.PhotoUrl, p.ProgramName, p.ProgramCode, c.CollegeName, c.CollegeCode,
                        sem.SemesterName, r.TotalMarksObtained, r.TotalFullMarks, r.TotalCreditHours,
                        r.Percentage, r.SGPA, r.CGPA, r.ResultStatus, r.FailedSubjectCount,
-                       r.IsPublished, r.PublishedDate, gs.GradeSheetNumber, gs.IssueDate AS GradeSheetIssueDate,
+                       r.IsPublished, r.PublishedDate, gs.GradeSheetNumber, gs.IssueDate AS GradeSheetIssueDate,r.CertificateNo,r.IssueNo,
                        gs.QrCodeHash AS GradeSheetQrCode
                 FROM dbo.Results r
                 JOIN dbo.Examinations e ON r.ExaminationId = e.ExaminationId
@@ -141,6 +141,7 @@ namespace UniversityExamSystem.Repositories
                sem.SemesterName, r.TotalMarksObtained, r.TotalFullMarks, r.TotalCreditHours,
                r.Percentage, r.SGPA, r.CGPA, r.ResultStatus, r.FailedSubjectCount,
                r.IsPublished, r.PublishedDate, gs.GradeSheetNumber, gs.IssueDate AS GradeSheetIssueDate,
+               r.IssueNo,r.CertificateNo,
                gs.QrCodeHash AS GradeSheetQrCode
         FROM dbo.Results r
         JOIN dbo.Examinations e ON r.ExaminationId = e.ExaminationId
@@ -331,7 +332,9 @@ namespace UniversityExamSystem.Repositories
                 PublishedDate = r.IsDBNull(r.GetOrdinal("PublishedDate")) ? null : r.GetDateTime(r.GetOrdinal("PublishedDate")),
                 GradeSheetNumber = r.IsDBNull(r.GetOrdinal("GradeSheetNumber")) ? null : r.GetString(r.GetOrdinal("GradeSheetNumber")),
                 GradeSheetIssueDate = r.IsDBNull(r.GetOrdinal("GradeSheetIssueDate")) ? null : r.GetDateTime(r.GetOrdinal("GradeSheetIssueDate")),
-                GradeSheetQrCode = r.IsDBNull(r.GetOrdinal("GradeSheetQrCode")) ? null : r.GetString(r.GetOrdinal("GradeSheetQrCode"))
+                GradeSheetQrCode = r.IsDBNull(r.GetOrdinal("GradeSheetQrCode")) ? null : r.GetString(r.GetOrdinal("GradeSheetQrCode")),
+                IssueNo = r.IsDBNull(r.GetOrdinal("IssueNo")) ? null : r.GetString(r.GetOrdinal("IssueNo")),
+                CertificateNo = r.IsDBNull(r.GetOrdinal("CertificateNo")) ? null : r.GetString(r.GetOrdinal("CertificateNo"))
             };
         }
     }
