@@ -166,6 +166,24 @@ namespace UniversityExamSystem.Controllers
             ViewBag.Examination = exam;
             return View(result);
         }
+        [HttpGet]
+        public async Task<IActionResult> Degree(int id)
+        {
+            var result = await _resultRepo.GetResultByIdAsync(id);
+            if (result == null) return NotFound();
 
+            if (result.ResultStatus != "Passed")
+                return BadRequest("Migration certificate is issued only to passed candidates.");
+            var userType = User.FindFirst("UserType")?.Value;
+            if (string.Equals(userType, "CollegeAdmin", StringComparison.OrdinalIgnoreCase))
+            {
+                if (!int.TryParse(User.FindFirst("CollegeId")?.Value, out var myCollegeId)) return Forbid();
+
+            }
+
+            var exam = await _examRepo.GetExaminationByIdAsync(result.ExaminationId); // property name check karein
+            ViewBag.Examination = exam;
+            return View(result);
+        }
     }
 }

@@ -353,18 +353,19 @@
 
     /* Print Configuration: Crisp Borderless Single-Page Output */
     @@page {
-            size: A4 landscape;
+            size: A4 portrait;
+            size: 210mm 215mm;
             margin: 0;
     }
 
     @@media print {
       body {
-        background: #ffffff !important;
-                width: 297mm;
-                height: 210mm;
+                background: #ffffff !important;
+                width: 210mm !important;
+                height: 215mm !important;
                 margin: 0 !important;
                 padding: 0 !important;
-                overflow: hidden;
+                overflow: hidden !important;
       }
 
       .no-print {
@@ -372,27 +373,34 @@
       }
 
       .certificate-wrapper {
-        padding: 0 !important;
-        margin: 0 !important;
-        display: block !important;
-        overflow: visible !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                display: block !important;
+                width: 210mm !important;
+                height: 215mm !important;
+                overflow: hidden !important;
       }
 
       .certificate-sheet {
-        width: 100% !important;
-        min-width: 100% !important;
-        height: 100vh !important;
-        min-height: auto !important;
-        box-shadow: none !important;
-        padding: 18px 28px 22px 28px !important;
-        margin: 0 !important;
-        page-break-inside: avoid;
-        break-inside: avoid;
+                width: 1020px !important;
+                min-width: 1020px !important;
+                height: 1035px !important;
+                min-height: 1035px !important;
+                box-shadow: none !important;
+                padding: 32px 48px 36px 48px !important;
+                margin: 0 !important;
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
+                /* 1020px * 0.778 = ~793.5px (Exact 210mm Portrait width) */
+                zoom: 0.778;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
       }
 
       [contenteditable="true"] {
-        background-color: transparent !important;
-        box-shadow: none !important;
+                background-color: transparent !important;
+                box-shadow: none !important;
       }
 
             .certificate-container {
