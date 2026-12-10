@@ -5,6 +5,7 @@ namespace UniversityExamSystem.Models
         public int StudentId { get; set; }
         public string StudentUniqueId { get; set; } = string.Empty;
         public string? RegistrationNumber { get; set; }
+        public string? FatherName { get; set; }
         public string? RollNumber { get; set; }
         public int? UserId { get; set; }
         public string FullName { get; set; } = string.Empty;

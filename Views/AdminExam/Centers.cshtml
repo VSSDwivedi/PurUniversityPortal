@@ -13,7 +13,7 @@
     </div>
 
     <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
+        <table class="table table-hover align-middle mb-0 data-table">
             <thead class="table-light">
                 <tr>
                     <th>Center Code</th>
@@ -125,4 +125,11 @@
             }
         });
     </script>
-}
+}    <script>
+         initDataTable('#myReportTable', { pageLength: 50, order: [[0, 'desc']] });
+</script>
+<style>
+    .table-responsive {
+        padding: 15px !important
+    }
+</style>

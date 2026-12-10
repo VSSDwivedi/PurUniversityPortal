@@ -25,7 +25,11 @@ namespace UniversityExamSystem.Models
         [Display(Name = "Full Name (as per certificates)")]
         [RegularExpression(@"^[A-Za-z ]+$", ErrorMessage = "Name can contain only letters and spaces")]
         public string FullName { get; set; } = string.Empty;
-
+        [Required(ErrorMessage = "Father's name is required")]
+        [StringLength(60, MinimumLength = 3)]
+        [RegularExpression(@"^[A-Za-z ]{3,60}$", ErrorMessage = "Only letters and spaces allowed")]
+        [Display(Name = "Father's Name")]
+        public string FatherName { get; set; } = string.Empty;
         [Required(ErrorMessage = "Date of Birth is required")]
         [DataType(DataType.Date)]
         [Display(Name = "Date of Birth")]

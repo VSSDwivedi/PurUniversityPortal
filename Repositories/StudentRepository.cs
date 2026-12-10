@@ -40,6 +40,7 @@ namespace UniversityExamSystem.Repositories
             };
 
             cmd.Parameters.AddWithValue("@FullName", student.FullName);
+            cmd.Parameters.AddWithValue("@FatherName", (object?)student.FatherName ?? DBNull.Value);   // NEW
             cmd.Parameters.AddWithValue("@DateOfBirth", student.DateOfBirth);
             cmd.Parameters.AddWithValue("@Gender", student.Gender);
             cmd.Parameters.AddWithValue("@Email", student.Email);
@@ -135,7 +136,7 @@ namespace UniversityExamSystem.Repositories
         public async Task<List<Student>> GetStudentsAsync(int? collegeId = null, int? programId = null, int? semesterId = null, string? status = null, string? search = null)
         {
             var sql = @"
-                SELECT s.StudentId, s.StudentUniqueId, s.RegistrationNumber, s.RollNumber, s.FullName,
+                SELECT s.StudentId, s.StudentUniqueId, s.RegistrationNumber, s.RollNumber, s.FullName,s.FatherName,
                        s.DateOfBirth, s.Gender, s.Email, s.MobileNumber, s.Address,
                        s.FacultyId, f.FacultyName, s.ProgramId, p.ProgramName, p.ProgramCode,
                        s.CollegeId, c.CollegeName, c.CollegeCode, s.AcademicYearId, ay.YearName AS AcademicYear,
@@ -306,6 +307,7 @@ namespace UniversityExamSystem.Repositories
                 RegistrationNumber = r.IsDBNull(r.GetOrdinal("RegistrationNumber")) ? null : r.GetString(r.GetOrdinal("RegistrationNumber")),
                 RollNumber = r.IsDBNull(r.GetOrdinal("RollNumber")) ? null : r.GetString(r.GetOrdinal("RollNumber")),
                 FullName = r.GetString(r.GetOrdinal("FullName")),
+                FatherName = r.IsDBNull(r.GetOrdinal("FatherName")) ? null : r.GetString(r.GetOrdinal("FatherName")),
                 DateOfBirth = r.GetDateTime(r.GetOrdinal("DateOfBirth")),
                 Gender = r.GetString(r.GetOrdinal("Gender")),
                 Email = r.GetString(r.GetOrdinal("Email")),

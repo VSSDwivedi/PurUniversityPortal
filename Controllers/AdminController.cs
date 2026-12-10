@@ -79,13 +79,23 @@ namespace UniversityExamSystem.Controllers
         }
 
         // ======================== PROGRAMS ========================
-        public async Task<IActionResult> Programs()
+        [HttpGet]
+        public async Task<IActionResult> Programs(string? category)
         {
-            ViewBag.Faculties = await _academicRepo.GetFacultiesAsync();
             var programs = await _academicRepo.GetProgramsAsync();
+
+            if (!string.IsNullOrWhiteSpace(category))
+            {
+                programs = programs
+                    .Where(p => string.Equals(p.ProgramCategory, category, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+            }
+
+            ViewBag.SelectedCategory = category;
+            ViewBag.Faculties = await _academicRepo.GetFacultiesAsync(); // jo aap pehle se kar rahe hain wahi rakhiye
+
             return View(programs);
         }
-
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> AddProgram(ProgramModel program)

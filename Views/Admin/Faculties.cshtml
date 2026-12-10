@@ -3,7 +3,14 @@
     ViewData["Title"] = "Faculty Management";
     Layout = "_AdminLayout";
 }
-
+<script>
+    initDataTable('#myReportTable', { pageLength: 50, order: [[0, 'desc']] });
+</script>
+<style>
+    .table-responsive {
+        padding: 15px !important
+    }
+</style>
 <div class="custom-card shadow-sm">
     <div class="card-header-custom">
         <h5><i class="fa-solid fa-graduation-cap text-primary"></i> Academic Faculties</h5>
@@ -13,7 +20,7 @@
     </div>
 
     <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
+        <table class="table table-hover align-middle mb-0 data-table">
             <thead class="table-light">
                 <tr>
                     <th>Code</th>
@@ -22,7 +29,7 @@
                     <th>Programs</th>
                     <th>Description</th>
                     <th>Status</th>
-                    <th class="text-end">Actions</th>
+                    <th class="text-end no-sort">Actions</th>
                 </tr>
             </thead>
             <tbody>

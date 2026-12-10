@@ -237,6 +237,7 @@ namespace UniversityExamSystem.Controllers
                 var student = new Student
                 {
                     FullName = model.FullName.Trim(),
+                    FatherName = model.FatherName.Trim().ToUpperInvariant(),
                     DateOfBirth = model.DateOfBirth,
                     Gender = model.Gender,
                     Email = model.Email.Trim().ToLowerInvariant(),

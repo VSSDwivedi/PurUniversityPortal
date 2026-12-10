@@ -13,7 +13,7 @@
     </div>
 
     <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
+        <table class="table table-hover align-middle mb-0 data-table">
             <thead class="table-light">
                 <tr>
                     <th>Publish Date</th>
@@ -24,7 +24,7 @@
                     <th>Attachment</th>
                     <th>Views</th>
                     <th>Status</th>
-                    <th class="text-end">Actions</th>
+                    <th class="text-end no-sort">Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -80,3 +80,11 @@
         </table>
     </div>
 </div>
+<script>
+    initDataTable('#myReportTable', { pageLength: 50, order: [[0, 'desc']] });
+</script>
+<style>
+    .table-responsive {
+        padding: 15px !important
+    }
+</style>

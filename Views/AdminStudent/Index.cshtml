@@ -22,7 +22,11 @@
 
     bool isCollegeAdmin = ViewBag.IsCollegeAdmin ?? false;
 }
-
+<style>
+    .table-responsive{
+        padding: 15px !important
+    }
+</style>
 <div class="custom-card shadow-sm mb-4">
 
     <div class="card-header-custom">
@@ -188,19 +192,20 @@
     </div>
     <div class="table-responsive">
 
-        <table class="table table-hover align-middle mb-0">
+        <table class="table table-hover align-middle mb-0 data-table">
 
             <thead class="table-light">
 
                 <tr>
                     <th>Student ID</th>
                     <th>Candidate Name</th>
+                    <th>Father Name</th>
                     <th>Registration No</th>
                     <th>College / Campus</th>
                     <th>Program & Sem</th>
                     <th>Mobile</th>
                     <th>Status</th>
-                    <th class="text-end">Actions</th>
+                    <th class="text-end no-sort">Actions</th>
                 </tr>
 
             </thead>
@@ -229,6 +234,14 @@
                                     @s.Email
                                 </small>
 
+                            </td>
+                              <td>
+
+                                <div class="fw-bold text-dark">
+                                    @s.FatherName
+                                </div>
+
+                              
                             </td>
 
                             <td>
@@ -323,3 +336,6 @@
     </div>
 
 </div>
+    <script>
+        initDataTable('#myReportTable', { pageLength: 50, order: [[0, 'desc']] });
+    </script>

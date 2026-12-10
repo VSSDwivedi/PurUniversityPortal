@@ -405,7 +405,7 @@
     </div>
 
     <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0 pu-table">
+        <table class="table table-hover align-middle mb-0 pu-table data-table">
             <thead class="table-light">
                 <tr>
                     <th>Exam Code</th>
@@ -416,7 +416,7 @@
                     <th>Fee</th>
                     <th>@(isCollegeAdmin ? "My College Applicants" : "Applicants")</th>
                     <th>Status</th>
-                    <th class="text-end">Actions</th>
+                    <th class="text-end no-sort">Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -476,3 +476,11 @@
         </table>
     </div>
 </div>
+    <script>
+        initDataTable('#myReportTable', { pageLength: 50, order: [[0, 'desc']] });
+    </script>
+<style>
+    .table-responsive {
+        padding: 15px !important
+    }
+</style>

@@ -78,7 +78,7 @@ namespace UniversityExamSystem.Repositories
         {
             const string sql = @"
                 SELECT r.ResultId, r.ExaminationId, e.ExamName, e.ExamCode, e.StartDate AS ExamDate,
-                       r.StudentId, s.FullName AS StudentName, r.RegistrationNumber, r.RollNumber,
+                       r.StudentId, s.FullName AS StudentName,s.FatherName, r.RegistrationNumber, r.RollNumber,
                        s.PhotoUrl, p.ProgramName, p.ProgramCode, c.CollegeName, c.CollegeCode,
                        sem.SemesterName, r.TotalMarksObtained, r.TotalFullMarks, r.TotalCreditHours,
                        r.Percentage, r.SGPA, r.CGPA, r.ResultStatus, r.FailedSubjectCount,
@@ -136,7 +136,7 @@ namespace UniversityExamSystem.Repositories
         {
             var sql = @"
         SELECT r.ResultId, r.ExaminationId, e.ExamName, e.ExamCode, e.StartDate AS ExamDate,
-               r.StudentId, s.FullName AS StudentName, r.RegistrationNumber, r.RollNumber,
+               r.StudentId, s.FullName AS StudentName,s.FatherName, r.RegistrationNumber, r.RollNumber,
                s.PhotoUrl, p.ProgramName, p.ProgramCode, c.CollegeName, c.CollegeCode,
                sem.SemesterName, r.TotalMarksObtained, r.TotalFullMarks, r.TotalCreditHours,
                r.Percentage, r.SGPA, r.CGPA, r.ResultStatus, r.FailedSubjectCount,
@@ -211,8 +211,8 @@ namespace UniversityExamSystem.Repositories
         public async Task<List<Result>> GetStudentResultsHistoryAsync(int studentId)
         {
             const string sql = @"
-                SELECT r.ResultId, r.ExaminationId, e.ExamName, e.ExamCode, e.StartDate AS ExamDate,
-                       r.StudentId, s.FullName AS StudentName, r.RegistrationNumber, r.RollNumber,
+                SELECT r.ResultId, r.ExaminationId, e.ExamName, e.ExamCode, e.StartDate AS ExamDate,r.IssueNo,r.CertificateNo,
+                       r.StudentId, s.FullName AS StudentName,s.FatherName, r.RegistrationNumber, r.RollNumber,
                        s.PhotoUrl, p.ProgramName, p.ProgramCode, c.CollegeName, c.CollegeCode,
                        sem.SemesterName, r.TotalMarksObtained, r.TotalFullMarks, r.TotalCreditHours,
                        r.Percentage, r.SGPA, r.CGPA, r.ResultStatus, r.FailedSubjectCount,
@@ -312,6 +312,7 @@ namespace UniversityExamSystem.Repositories
                 ExamDate = r.IsDBNull(r.GetOrdinal("ExamDate")) ? null : r.GetDateTime(r.GetOrdinal("ExamDate")),
                 StudentId = r.GetInt32(r.GetOrdinal("StudentId")),
                 StudentName = r.IsDBNull(r.GetOrdinal("StudentName")) ? null : r.GetString(r.GetOrdinal("StudentName")),
+                FatherName = r.IsDBNull(r.GetOrdinal("FatherName")) ? null : r.GetString(r.GetOrdinal("FatherName")),
                 RegistrationNumber = r.GetString(r.GetOrdinal("RegistrationNumber")),
                 RollNumber = r.GetString(r.GetOrdinal("RollNumber")),
                 PhotoUrl = r.IsDBNull(r.GetOrdinal("PhotoUrl")) ? null : r.GetString(r.GetOrdinal("PhotoUrl")),

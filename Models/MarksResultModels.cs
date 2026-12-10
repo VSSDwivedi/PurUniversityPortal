@@ -40,6 +40,7 @@ namespace UniversityExamSystem.Models
         public DateTime? ExamDate { get; set; }
         public int StudentId { get; set; }
         public string? StudentName { get; set; }
+        public string? FatherName { get; set; }
         public string? PhotoUrl { get; set; }
         public int ProgramId { get; set; }
         public string? ProgramName { get; set; }

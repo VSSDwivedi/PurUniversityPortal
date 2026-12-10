@@ -7,6 +7,7 @@
     Layout = null;
     var exam = ViewBag.Examination as Examination;
     string name = (Model.StudentName ?? "").ToUpper();
+    string Fathername = (Model.FatherName ?? "").ToUpper();
     string college = (Model.CollegeName ?? "").ToUpper();
     string program = (Model.ProgramName ?? "").ToUpper();
     string roll = Model.RollNumber ?? "";
@@ -671,7 +672,7 @@
 
                         <div class="blackletter-phrase">Son / Daughter of</div>
 
-                        <div class="crimson-highlight-lg" data-editable>Sachindra Nath Khara</div>
+                        <div class="crimson-highlight-lg" data-editable>@(!string.IsNullOrWhiteSpace(Fathername) ? System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(Fathername.ToLower()) : "")</div>
 
                         <p class="standard-prose">
                             having completed the course of studies approved by the University<br />

@@ -69,7 +69,16 @@
                                     </select>
                                     <span asp-validation-for="Gender" class="text-danger small"></span>
                                 </div>
-
+                                <div class="col-md-6">
+                                    <label asp-for="FatherName" class="reg-label">Father's Name (in BLOCK letters) <span class="req">*</span></label>
+                                    <input asp-for="FatherName" id="fatherName" class="form-control text-uppercase"
+                                           placeholder="e.g. RAJESH SHARMA"
+                                           maxlength="60"
+                                           pattern="[A-Za-z ]{3,60}"
+                                           title="Only letters and spaces allowed (min 3 characters)"
+                                           required />
+                                    <span asp-validation-for="FatherName" class="text-danger small"></span>
+                                </div>
                                 <div class="col-md-6">
                                     <label asp-for="Email" class="reg-label">Email Address <span class="req">*</span></label>
                                     <input asp-for="Email" id="email" type="email" class="form-control"
@@ -543,7 +552,9 @@
         $('#fullName').on('input', function () {
             this.value = this.value.replace(/[^A-Za-z ]/g, '').replace(/\s{2,}/g, ' ').toUpperCase();
         });
-
+                $('#fatherName').on('input', function () {
+            this.value = this.value.replace(/[^A-Za-z ]/g, '').replace(/\s{2,}/g, ' ').toUpperCase();
+        });
         $('#mobileNumber').on('input', function () {
             this.value = this.value.replace(/\D/g, '').slice(0, 10);
             this.setCustomValidity('');

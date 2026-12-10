@@ -3,8 +3,17 @@
     ViewData["Title"] = "Academic Program Management";
     Layout = "_AdminLayout";
     var faculties = ViewBag.Faculties as List<Faculty> ?? new List<Faculty>();
+    var categories = new[] { "Medical And Allied Sciences", "Education", "Science And Technology", "Management", "Law", "Arts", "Engineering" };
+    var selectedCategory = ViewBag.SelectedCategory as string;
 }
-
+<script>
+    initDataTable('#myReportTable', { pageLength: 50, order: [[0, 'desc']] });
+</script>
+<style>
+    .table-responsive {
+        padding: 15px !important
+    }
+</style>
 <div class="custom-card shadow-sm">
     <div class="card-header-custom">
         <h5><i class="fa-solid fa-book-bookmark text-primary"></i> Academic Degree Programs</h5>
@@ -12,9 +21,33 @@
             <i class="fa-solid fa-plus me-1"></i> Add Program
         </button>
     </div>
-
+    <div class="px-3 py-2 border-bottom bg-light">
+        <form method="get" asp-action="Programs" class="row g-2 align-items-center">
+            <div class="col-auto">
+                <label class="col-form-label small fw-bold">Filter by Category:</label>
+            </div>
+            <div class="col-auto">
+                <select name="category" class="form-select form-select-sm" onchange="this.form.submit()">
+                    <option value="">All Categories</option>
+                    @foreach (var cat in categories)
+                    {
+                        <option value="@cat" selected="@(selectedCategory == cat)">@cat</option>
+                    }
+                </select>
+            </div>
+            @if (!string.IsNullOrEmpty(selectedCategory))
+            {
+                <div class="col-auto">
+                    <a asp-action="Programs" class="btn btn-sm btn-outline-secondary">
+                        <i class="fa-solid fa-xmark"></i> Clear
+                    </a>
+                </div>
+            }
+            <div class="col-auto ms-auto small text-muted">@Model.Count program(s)</div>
+        </form>
+    </div>
     <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
+        <table class="table table-hover align-middle mb-0 data-table">
             <thead class="table-light">
                 <tr>
                     <th>Code</th>
@@ -26,7 +59,7 @@
                     <th>Semesters</th>
                     <th>Credits</th>
                     <th>Status</th>
-                    <th class="text-end">Actions</th>
+                    <th class="text-end no-sort">Actions</th>
                 </tr>
             </thead>
             <tbody>

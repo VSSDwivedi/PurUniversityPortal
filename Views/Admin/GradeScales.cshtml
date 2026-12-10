@@ -3,7 +3,14 @@
     ViewData["Title"] = "Configurable Grading System";
     Layout = "_AdminLayout";
 }
-
+<script>
+    initDataTable('#myReportTable', { pageLength: 50, order: [[0, 'desc']] });
+</script>
+<style>
+    .table-responsive {
+        padding: 15px !important
+    }
+</style>
 <div class="custom-card shadow-sm mb-4">
     <div class="card-header-custom">
         <h5><i class="fa-solid fa-sliders text-primary"></i> University Grading Scale Configuration</h5>
@@ -18,7 +25,7 @@
     </div>
 
     <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0 text-center">
+        <table class="table table-hover align-middle mb-0 text-center data-table">
             <thead class="table-light">
                 <tr>
                     <th>Program Level</th>
@@ -27,7 +34,7 @@
                     <th>Grade Point</th>
                     <th>Qualitative Description</th>
                     <th>Status</th>
-                    <th class="text-end">Actions</th>
+                    <th class="text-end no-sort">Actions</th>
                 </tr>
             </thead>
             <tbody>
