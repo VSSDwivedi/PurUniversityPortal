@@ -23,8 +23,8 @@
     bool isCollegeAdmin = ViewBag.IsCollegeAdmin ?? false;
 }
 <style>
-    .table-responsive{
-        padding: 15px !important
+    .table-responsive {
+        padding: 15px !important;
     }
 </style>
 <div class="custom-card shadow-sm mb-4">
@@ -190,9 +190,10 @@
         </form>
 
     </div>
+
     <div class="table-responsive">
 
-        <table class="table table-hover align-middle mb-0 data-table">
+        <table id="myReportTable" class="table table-hover align-middle mb-0 data-table">
 
             <thead class="table-light">
 
@@ -212,7 +213,7 @@
 
             <tbody>
 
-                @if (Model != null && Model.Any())
+                @if (Model != null)
                 {
                     foreach (var s in Model)
                     {
@@ -235,13 +236,13 @@
                                 </small>
 
                             </td>
-                              <td>
+
+                            <td>
 
                                 <div class="fw-bold text-dark">
                                     @s.FatherName
                                 </div>
 
-                              
                             </td>
 
                             <td>
@@ -315,19 +316,6 @@
                         </tr>
                     }
                 }
-                else
-                {
-                    <tr>
-
-                        <td colspan="8"
-                            class="text-center py-5 text-muted">
-
-                            No student records found matching the filter criteria.
-
-                        </td>
-
-                    </tr>
-                }
 
             </tbody>
 
@@ -335,7 +323,12 @@
 
     </div>
 
+    @if (Model == null || !Model.Any())
+    {
+        <div class="text-center py-5 text-muted">
+            No student records found matching the filter criteria.
+        </div>
+    }
+
 </div>
-    <script>
-        initDataTable('#myReportTable', { pageLength: 50, order: [[0, 'desc']] });
-    </script>
+
