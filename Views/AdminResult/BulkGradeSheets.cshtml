@@ -143,7 +143,7 @@
 @{
     var exam = ViewBag.Examination as Examination;
     ViewData["Title"] = "Bulk Academic Transcripts - " + (exam?.ExamName ?? "Examination");
-    Layout = null;
+    Layout = "_AdminLayout";
     var gradeScales = ViewBag.GradeScales as List<GradeScale> ?? new List<GradeScale>();
     var photos = ViewBag.StudentPhotos as Dictionary<string, string>;  
     string faculty = ViewBag.Faculty as string ?? "";        
@@ -242,7 +242,23 @@
             z-index: 3;
         }
 
+        .Certifcate-no {
+            position: absolute;
+           
+            top: 0mm;
+            font-style: italic;
+            font-weight: bold;
+            font-size: 13px;
+            z-index: 3;
+        }
+
             .issue-no span {
+                font-size: 17px;
+                font-style: normal;
+                margin-left: 4px;
+            }
+
+        .Certifcate-no span {
                 font-size: 17px;
                 font-style: normal;
                 margin-left: 4px;
@@ -261,7 +277,7 @@
         .head {
             display: flex;
             align-items: center;
-            padding-top: 6mm;
+            padding-top: 9mm;
             min-height: 46mm;
         }
 
@@ -271,7 +287,7 @@
             }
 
                 .head .logo img {
-                    width: 24mm;
+                    width: 26mm;
                     margin-top: -56px;
                     margin-left: -5px;
                 }
@@ -319,7 +335,7 @@
         .photo {
             position: absolute;
             right: 0mm;
-            top: 4mm;
+            top: 9mm;
             width: 33mm;
             height: 41mm;
             border: 1px solid #333;
@@ -328,9 +344,14 @@
             z-index: 3;
         }
 
-        body {
-            min-width: 230mm;
+        @@media screen {
+            body {
+                min-width: 230mm;
+            }
         }
+        // body {
+        //     min-width: 230mm;
+        // }
 
         .photo img {
             width: 100%;
@@ -549,20 +570,55 @@
         }
 
         @@media print {
-            body {
-                background: #fff;
-                padding: 0;
-            }
-
-            .sheet {
-                box-shadow: none;
+            html, body {
+                width: 210mm;
+                min-width: 0 !important;
                 margin: 0;
+                padding: 0;
+                background: #fff;
             }
 
             .no-print {
                 display: none !important;
             }
+
+            .sheet {
+                margin: 0;
+                box-shadow: none;
+                width: 210mm;
+                height: 296mm; /* 297 se thoda kam, blank page avoid karne ke liye */
+                min-height: 0;
+                overflow: hidden;
+                page-break-after: always;
+                break-after: page;
+                page-break-inside: avoid;
+            }
+
+                .sheet:last-child {
+                    page-break-after: auto;
+                    break-after: auto;
+                }
+
+            .sheet-inner {
+                min-height: 0;
+                height: 100%;
+            }
         }
+        // @@media print {
+        //     body {
+        //         background: #fff;
+        //         padding: 0;
+        //     }
+
+        //     .sheet {
+        //         box-shadow: none;
+        //         margin: 0;
+        //     }
+
+        //     .no-print {
+        //         display: none !important;
+        //     }
+        // }
     </style>
 </head>
 <body>
@@ -597,7 +653,11 @@
             <div class="sheet-inner">
                 <img class="bg-logo" src="/assets/img/college-logo.png" alt="" />
                 <img class="seal" src="~/images/mohar.jpg" alt="" />
-                <div class="issue-no">Issue No.: <span>@(r.GradeSheetNumber ?? r.RollNumber)</span></div>
+                <div class="row">
+                    <div class="issue-no">Issue No.: <span>@(r.IssueNo)</span></div>
+                    <div class="Certifcate-no" style="text-align:end">Certificate No.: <span>@(r.CertificateNo)</span></div>
+                </div>
+               
                 @if (!string.IsNullOrEmpty(serialNo))
                 {
                     <div class="serial">@serialNo</div>

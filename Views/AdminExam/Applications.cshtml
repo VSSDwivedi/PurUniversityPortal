@@ -7,7 +7,8 @@
     var centers = ViewBag.Centers as List<ExaminationCenter> ?? new List<ExaminationCenter>();
     int? selExam = ViewBag.SelectedExam;
     int? selCol = ViewBag.SelectedCollege;
-    string? selStatus = ViewBag.SelectedStatus; bool isCollegeAdmin = ViewBag.IsCollegeAdmin ?? false;
+    string? selStatus = ViewBag.SelectedStatus;
+    bool isCollegeAdmin = ViewBag.IsCollegeAdmin ?? false;
 }
 
 <div class="custom-card shadow-sm mb-4">
@@ -76,9 +77,9 @@
         </form>
     </div>
 
-    <!-- Applications Table -->
+    <!-- Applications Table (sirf <tr> rows, koi modal/div andar nahi) -->
     <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0 data-table">
+        <table id="myReportTable" class="table table-hover align-middle mb-0 data-table">
             <thead class="table-light">
                 <tr>
                     <th>Application No</th>
@@ -93,123 +94,125 @@
                 </tr>
             </thead>
             <tbody>
-                @if (Model.Any())
-                {
-                    foreach (var a in Model)
-                    {
-                        <tr>
-                            <td><strong class="text-primary">@a.ApplicationNumber</strong></td>
-                            <td>
-                                <div class="fw-bold text-dark">@a.StudentName</div>
-                                <small class="text-muted">Type: @a.ExamType</small>
-                            </td>
-                            <td>
-                                @if (!string.IsNullOrEmpty(a.RegistrationNumber))
-                                {
-                                    <span class="badge bg-secondary">@a.RegistrationNumber</span>
-                                }
-                                else
-                                {
-                                    <span class="text-muted small">Pending Reg</span>
-                                }
-                            </td>
-                            <td>
-                                <div>@a.ExamName</div>
-                                <small class="text-muted">@a.ProgramName &bull; @a.SemesterName</small>
-                            </td>
-                            <td><small>@a.CollegeName</small></td>
-                            <td>
-                                @if (!string.IsNullOrEmpty(a.AssignedRollNumber))
-                                {
-                                    <span class="badge bg-danger fs-6">@a.AssignedRollNumber</span>
-                                }
-                                else
-                                {
-                                    <span class="text-muted small">Unassigned</span>
-                                }
-                            </td>
-                            <td><small>@(a.CenterName ?? "Not Assigned")</small></td>
-                            <td>
-                                <span class="badge @(a.Status == "Approved" ? "bg-success" : a.Status == "Pending" ? "bg-warning text-dark" : "bg-danger") px-2 py-1">
-                                    @a.Status
-                                </span>
-                            </td>
-                            <td class="text-end">
-                                <button class="btn btn-sm btn-primary fw-bold" data-bs-toggle="modal" data-bs-target="#admitModal-@a.ApplicationId">
-                                    <i class="fa-solid fa-id-card me-1"></i> Admit Card
-                                </button>
-                            </td>
-                        </tr>
-                        <div class="modal fade" id="admitModal-@a.ApplicationId" tabindex="-1">
-                            <div class="modal-dialog">
-                                <div class="modal-content text-start">
-                                    <form asp-action="GenerateAdmitCard" method="post">
-                                        @Html.AntiForgeryToken()
-                                        <input type="hidden" name="applicationId" value="@a.ApplicationId" />
-                                        <div class="modal-header">
-                                            <h5 class="modal-title fw-bold">Admit Card & Roll Number Allocation</h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                                        </div>
-                                        <div class="modal-body">
-                                            <div class="mb-3">
-                                                <label class="form-label small fw-bold">Candidate</label>
-                                                <input type="text" class="form-control" value="@a.StudentName" disabled />
-                                            </div>
-                                            <div class="mb-3">
-                                                <label class="form-label small fw-bold">Assigned Roll Number *</label>
-                                                <input type="text" name="rollNumber" value="@(string.IsNullOrEmpty(a.AssignedRollNumber) ? $"24{a.ExaminationId}{a.StudentId:D4}" : a.AssignedRollNumber)" class="form-control" required />
-                                                <small class="text-muted">Unique roll number printed on answer scripts and admit card</small>
-                                            </div>
-                                            <div class="mb-3">
-                                                <label class="form-label small fw-bold">Examination Test Center *</label>
-                                                <select name="centerId" class="form-select" required>
-                                                    @foreach (var ctr in centers)
-                                                    {
-                                                        <option value="@ctr.CenterId" selected="@(a.ExaminationCenterId == ctr.CenterId)">
-                                                            @ctr.CenterName (@ctr.Location)
-                                                        </option>
-                                                    }
-                                                </select>
-                                            </div>
-                                            @if (!string.IsNullOrEmpty(a.PaymentVoucherUrl))
-                                            {
-                                                <div class="mb-3">
-                                                    <label class="form-label small fw-bold">Payment Voucher</label>
-                                                    <div>
-                                                        <a href="@a.PaymentVoucherUrl" target="_blank" class="btn btn-sm btn-outline-info">
-                                                            <i class="fa-solid fa-eye me-1"></i> View Deposited Voucher
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            }
-                                        </div>
-                                        <div class="modal-footer">
-                                            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
-                                            <button type="submit" class="btn btn-primary btn-sm fw-bold">
-                                                <i class="fa-solid fa-check me-1"></i> Approve & Generate Card
-                                            </button>
-                                        </div>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-                    }
-                }
-                else
+                @foreach (var a in Model)
                 {
                     <tr>
-                        <td colspan="9" class="text-center py-5 text-muted">No examination applications matching the criteria.</td>
+                        <td><strong class="text-primary">@a.ApplicationNumber</strong></td>
+                        <td>
+                            <div class="fw-bold text-dark">@a.StudentName</div>
+                            <small class="text-muted">Type: @a.ExamType</small>
+                        </td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(a.RegistrationNumber))
+                            {
+                                <span class="badge bg-secondary">@a.RegistrationNumber</span>
+                            }
+                            else
+                            {
+                                <span class="text-muted small">Pending Reg</span>
+                            }
+                        </td>
+                        <td>
+                            <div>@a.ExamName</div>
+                            <small class="text-muted">@a.ProgramName &bull; @a.SemesterName</small>
+                        </td>
+                        <td><small>@a.CollegeName</small></td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(a.AssignedRollNumber))
+                            {
+                                <span class="badge bg-danger fs-6">@a.AssignedRollNumber</span>
+                            }
+                            else
+                            {
+                                <span class="text-muted small">Unassigned</span>
+                            }
+                        </td>
+                        <td><small>@(a.CenterName ?? "Not Assigned")</small></td>
+                        <td>
+                            <span class="badge @(a.Status == "Approved" ? "bg-success" : a.Status == "Pending" ? "bg-warning text-dark" : "bg-danger") px-2 py-1">
+                                @a.Status
+                            </span>
+                        </td>
+                        <td class="text-end">
+                            <button type="button" class="btn btn-sm btn-primary fw-bold" data-bs-toggle="modal" data-bs-target="#admitModal-@a.ApplicationId">
+                                <i class="fa-solid fa-id-card me-1"></i> Admit Card
+                            </button>
+                        </td>
                     </tr>
                 }
             </tbody>
         </table>
     </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5 text-muted">No examination applications matching the criteria.</div>
+    }
 </div>
-<script>
-    initDataTable('#myReportTable', { pageLength: 50, order: [[0, 'desc']] });
-</script>
+
+@* ===== Modals: table ke BAHAR ===== *@
+@foreach (var a in Model)
+{
+    <div class="modal fade" id="admitModal-@a.ApplicationId" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content text-start">
+                <form asp-action="GenerateAdmitCard" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="applicationId" value="@a.ApplicationId" />
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold">Admit Card & Roll Number Allocation</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Candidate</label>
+                            <input type="text" class="form-control" value="@a.StudentName" disabled />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Assigned Roll Number *</label>
+                            <input type="text" name="rollNumber" value="@(string.IsNullOrEmpty(a.AssignedRollNumber) ? $"24{a.ExaminationId}{a.StudentId:D4}" : a.AssignedRollNumber)" class="form-control" required />
+                            <small class="text-muted">Unique roll number printed on answer scripts and admit card</small>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Examination Test Center *</label>
+                            <select name="centerId" class="form-select" required>
+                                @foreach (var ctr in centers)
+                                {
+                                    <option value="@ctr.CenterId" selected="@(a.ExaminationCenterId == ctr.CenterId)">
+                                        @ctr.CenterName (@ctr.Location)
+                                    </option>
+                                }
+                            </select>
+                        </div>
+                        @if (!string.IsNullOrEmpty(a.PaymentVoucherUrl))
+                        {
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Payment Voucher</label>
+                                <div>
+                                    <a href="@a.PaymentVoucherUrl" target="_blank" class="btn btn-sm btn-outline-info">
+                                        <i class="fa-solid fa-eye me-1"></i> View Deposited Voucher
+                                    </a>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary btn-sm fw-bold">
+                            <i class="fa-solid fa-check me-1"></i> Approve & Generate Card
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}
+
+@* NOTE: Table par "data-table" class hai, isliye layout usse khud DataTable bana deta hai.
+   Isliye yahan alag se initDataTable() call nahi kiya (double init warning aati). *@
+
 <style>
     .table-responsive {
-        padding: 15px !important
+        padding: 15px !important;
     }
 </style>
