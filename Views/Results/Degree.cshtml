@@ -28,8 +28,8 @@
 
 <style>
     /* ==========================================================================
-           1. BASE A4 SHEET & WRAPPER STYLING (SCREEN VIEW + PRINT FIT)
-           ========================================================================== */
+               1. BASE A4 SHEET & WRAPPER STYLING (SCREEN VIEW + PRINT FIT)
+               ========================================================================== */
     .a4-wrapper {
         display: flex;
         flex-direction: column;
@@ -156,6 +156,7 @@
             border: 0.5px solid #758773;
             pointer-events: none;
         }
+
     .watermark {
         position: absolute;
         top: 52%;
@@ -178,9 +179,21 @@
             object-fit: contain;
         }
 
+    /* Mohar / Seal (same as Academic Transcript) */
+    .seal {
+        position: absolute;
+        left: 50%;
+        top: 10mm;
+        width: 50mm;
+        transform: translateX(-50%);
+        opacity: .35;
+        mix-blend-mode: multiply;
+        z-index: 1;
+        pointer-events: none;
+    }
     /* ==========================================================================
-           4. HEADER SECTION (SERIAL NO, EMBLEM, UNIVERSITY TITLE)
-           ========================================================================== */
+               4. HEADER SECTION (SERIAL NO, EMBLEM, UNIVERSITY TITLE)
+               ========================================================================== */
     .cert-header {
         position: relative;
         z-index: 3;
@@ -267,8 +280,8 @@
     }
 
     /* ==========================================================================
-           5. MAIN CERTIFICATE BODY (REFERENCE-MATCHED SOFT CENTER BRIGHTNESS)
-           ========================================================================== */
+               5. MAIN CERTIFICATE BODY (REFERENCE-MATCHED SOFT CENTER BRIGHTNESS)
+               ========================================================================== */
     .cert-body {
         position: relative;
         z-index: 3;
@@ -355,6 +368,7 @@
         color: #18181b;
         margin-top: 8px;
     }
+
     .cert-footer {
         position: relative;
         z-index: 3;
@@ -418,8 +432,8 @@
     }
 
     /* ==========================================================================
-           7. INTERACTIVE EDIT MODE STYLING
-           ========================================================================== */
+               7. INTERACTIVE EDIT MODE STYLING
+               ========================================================================== */
     body.edit-mode [data-editable] {
         outline: 1.5px dashed #2563eb;
         outline-offset: 2px;
@@ -435,8 +449,8 @@
         }
 
     /* ==========================================================================
-           8. SCREEN PREVIEW FIT FOR ADMIN PORTAL
-           ========================================================================== */
+               8. SCREEN PREVIEW FIT FOR ADMIN PORTAL
+               ========================================================================== */
     @@media screen {
         .certificate-scale-box {
             height: 760px;
@@ -449,8 +463,8 @@
     }
 
     /* ==========================================================================
-           9. PRINT MEDIA QUERY (STRICTLY SINGLE A4 PAGE - UNCHANGED)
-           ========================================================================== */
+               9. PRINT MEDIA QUERY (STRICTLY SINGLE A4 PAGE - UNCHANGED)
+               ========================================================================== */
     @@page {
         size: A4 portrait;
         margin: 0;
@@ -527,7 +541,7 @@
             Print / Save as PDF (A4)
         </button>
 
-       @*  <button type="button" id="toggleEditBtn" class="toolbar-btn btn-edit" onclick="toggleEditMode()">
+        @*  <button type="button" id="toggleEditBtn" class="toolbar-btn btn-edit" onclick="toggleEditMode()">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
                 <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
@@ -535,7 +549,7 @@
             <span id="editBtnLabel">Enable Edit Mode</span>
         </button> *@
 
-      @*   <span class="toolbar-hint" id="editHint">Click "Enable Edit Mode" to customize fields directly on the certificate.</span> *@
+        @*   <span class="toolbar-hint" id="editHint">Click "Enable Edit Mode" to customize fields directly on the certificate.</span> *@
     </div>
 
     <!-- A4 Certificate Sheet Container -->
@@ -627,9 +641,11 @@
                     <!-- Faint Centered University Seal Watermark -->
                     <div class="watermark" aria-hidden="true">
                         <img src="/assets/img/purvanchallogo.png"
-                             alt=""
-                              />
+                             alt="" />
                     </div>
+
+                    <!-- Mohar / Seal (same as Academic Transcript) -->
+                    <img class="seal" src="~/images/mohar.jpg" alt="" />
 
                     <!-- TOP HEADER -->
                     <header class="cert-header">
@@ -641,8 +657,7 @@
                         <div class="brand-row">
                             <div class="header-logo">
                                 <img src="/assets/img/purvanchallogo.png"
-                                     alt="Purbanchal University Emblem"
-                                     />
+                                     alt="Purbanchal University Emblem" />
                             </div>
 
                             <div class="university-titles">
@@ -742,7 +757,7 @@
                                 <div class="signature-title" data-editable>Controller of Examination</div>
                             </div>
                         </div>
-                       @*  <div class="footer-right">
+                        @*  <div class="footer-right">
                             <div class="signature-box">
                                 <div class="signature-line"></div>
                                 <div class="signature-title" data-editable>Controller of Examination</div>
