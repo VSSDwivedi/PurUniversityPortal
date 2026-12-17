@@ -515,7 +515,7 @@
                     <div class="col-lg-6">
                         <div class="form-floating">
                             <input asp-for="SymbolNumber" class="form-control" id="symbol_number" placeholder="Enter Symbol Number" />
-                            <label for="symbol_number">SYMBOL NUMBER (e.g. 2410101)</label>
+                            <label for="symbol_number">ROLL/SYMBOL NUMBER (e.g. 2410101)</label>
                         </div>
                     </div>
 
@@ -533,7 +533,7 @@
                     </div>
 
                     <div class="col-lg-8">
-                        <div class="border rounded p-3 bg-light reg-card">
+                        <div class="p-3">
                             <label class="form-label small fw-bold text-uppercase mb-2 text-primary">
                                 Registration Number <span class="text-muted fw-normal">[Format: xxx-x-x-xxxxx-xxxx]</span>
                             </label>
@@ -548,7 +548,7 @@
                                 <span class="fw-bold">-</span>
                                 <input type="text" asp-for="Rn5" class="form-control reg-box-part" maxlength="4" style="width: 85px;" placeholder="2024" />
                             </div>
-                            <div class="mt-2">
+                            <div class="mt-2" style="display:none">
                                 <small class="text-muted">Or search directly by Roll Number / Registration No: </small>
                                 <input type="text" asp-for="SearchTerm" class="form-control form-control-sm mt-1" placeholder="e.g. 024-1-01-00001-2024 or 2410101" />
                             </div>
@@ -701,9 +701,9 @@
                             <button type="button" class="btn btn-outline-primary" onclick="window.print();">
                                 <i class="fa-solid fa-print me-1"></i> Print Grade Sheet
                             </button>
-                            <a asp-action="GradeSheet" asp-route-id="@r.ResultId" target="_blank" class="btn btn-primary">
+                           @*  <a asp-action="GradeSheet" asp-route-id="@r.ResultId" target="_blank" class="btn btn-primary">
                                 <i class="fa-solid fa-arrow-up-right-from-square me-1"></i> Fullscreen Sheet
-                            </a>
+                            </a> *@
                         </div>
                     </div>
                 </div>
