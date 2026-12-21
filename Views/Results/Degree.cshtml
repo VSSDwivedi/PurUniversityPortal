@@ -20,16 +20,13 @@
                     : Model.Percentage >= 50 ? "SECOND"
                     : "THIRD";
 }
-<!-- Google Fonts for Formal Blackletter, Decorative Serif, and Classic Book Typography -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=UnifrakturMaguntia&display=swap"
       rel="stylesheet" />
 
 <style>
-    /* ==========================================================================
-               1. BASE A4 SHEET & WRAPPER STYLING (SCREEN VIEW + PRINT FIT)
-               ========================================================================== */
+  
     .a4-wrapper {
         display: flex;
         flex-direction: column;
@@ -62,8 +59,6 @@
         .certificate-page *::after {
             box-sizing: border-box;
         }
-
-    /* Toolbar Styling */
     .toolbar {
         display: flex;
         align-items: center;
@@ -178,8 +173,6 @@
             height: 100%;
             object-fit: contain;
         }
-
-    /* Mohar / Seal (same as Academic Transcript) */
     .seal {
         position: absolute;
         left: 50%;
@@ -191,9 +184,7 @@
         z-index: 1;
         pointer-events: none;
     }
-    /* ==========================================================================
-               4. HEADER SECTION (SERIAL NO, EMBLEM, UNIVERSITY TITLE)
-               ========================================================================== */
+  
     .cert-header {
         position: relative;
         z-index: 3;
@@ -278,10 +269,6 @@
         margin: 0;
         letter-spacing: 0.2px;
     }
-
-    /* ==========================================================================
-               5. MAIN CERTIFICATE BODY (REFERENCE-MATCHED SOFT CENTER BRIGHTNESS)
-               ========================================================================== */
     .cert-body {
         position: relative;
         z-index: 3;
@@ -430,10 +417,6 @@
         font-weight: 700;
         color: #1f2937;
     }
-
-    /* ==========================================================================
-               7. INTERACTIVE EDIT MODE STYLING
-               ========================================================================== */
     body.edit-mode [data-editable] {
         outline: 1.5px dashed #2563eb;
         outline-offset: 2px;
@@ -447,10 +430,6 @@
             outline: 2px solid #1d4ed8;
             background-color: #ffffff;
         }
-
-    /* ==========================================================================
-               8. SCREEN PREVIEW FIT FOR ADMIN PORTAL
-               ========================================================================== */
     @@media screen {
         .certificate-scale-box {
             height: 760px;
@@ -461,10 +440,6 @@
             transform: scale(0.67);
         }
     }
-
-    /* ==========================================================================
-               9. PRINT MEDIA QUERY (STRICTLY SINGLE A4 PAGE - UNCHANGED)
-               ========================================================================== */
     @@page {
         size: A4 portrait;
         margin: 0;
@@ -528,8 +503,6 @@
         }
     }
 </style>
-
-<!-- Floating Print & Edit Toolbar (Hidden in Print Output) -->
 <div class="a4-wrapper">
     <div class="toolbar" role="region" aria-label="Certificate Controls">
         <button type="button" class="toolbar-btn btn-print" onclick="window.print()">
@@ -552,12 +525,9 @@
         @*   <span class="toolbar-hint" id="editHint">Click "Enable Edit Mode" to customize fields directly on the certificate.</span> *@
     </div>
 
-    <!-- A4 Certificate Sheet Container -->
     <div class="certificate-scale-box">
         <main class="certificate-page" id="certificateSheet">
-            <!-- Outer Ornamental Security Sunburst-Rosette Frame -->
             <div class="outer-filigree-frame">
-                <!-- Half-Width Vector Sunburst-Rosette Security Border (Exact 70 x 100 Square Tile Grid) -->
                 <svg class="guilloche-svg-frame"
                      viewBox="0 0 2030 2900"
                      preserveAspectRatio="none"
@@ -636,18 +606,14 @@
                           stroke-width="1.5" />
                 </svg>
 
-                <!-- Inner Double Line Frame -->
                 <div class="inner-double-border">
-                    <!-- Faint Centered University Seal Watermark -->
                     <div class="watermark" aria-hidden="true">
                         <img src="/assets/img/purvanchallogo.png"
                              alt="" />
                     </div>
 
-                    <!-- Mohar / Seal (same as Academic Transcript) -->
                     <img class="seal" src="~/images/mohar.jpg" alt="" />
 
-                    <!-- TOP HEADER -->
                     <header class="cert-header">
                         <div class="serial-row">
                             <span class="serial-label">S.No.:</span>
@@ -668,7 +634,6 @@
                         </div>
                     </header>
 
-                    <!-- MAIN CERTIFICATE BODY -->
                     <section class="cert-body">
                         <div class="blackletter-phrase">This is to certify that Mr./Ms.</div>
 
@@ -708,7 +673,6 @@
                         <p class="seal-statement">Given under the seal of the University</p>
                     </section>
 
-                    <!-- FOOTER SECTION -->
                     <footer class="cert-footer">
                         <div class="footer-left">
                             Date of issue : <span data-editable>@dateText</span>
@@ -729,7 +693,6 @@
                                          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
 
                                     <svg viewBox="0 0 210 56" width="142" height="36" xmlns="http://www.w3.org/2000/svg" aria-label="Controller Signature">
-                                        <!-- बाईं ओर बड़ा तिरछा लूप और भीतर का गोलाकार घेरा -->
                                         <path d="M 24 8 C 52 9, 82 18, 86 28 C 89 36, 72 46, 52 44 C 31 42, 19 25, 22 9"
                                               fill="none"
                                               stroke="#d81b60"
@@ -737,7 +700,6 @@
                                               stroke-linecap="round"
                                               stroke-linejoin="round" />
 
-                                        <!-- अंदर का लूप / इनिशियल स्ट्रोक -->
                                         <path d="M 34 31 C 43 22, 58 24, 62 32 C 65 38, 53 43, 45 38 C 39 34, 46 27, 57 32"
                                               fill="none"
                                               stroke="#d81b60"
@@ -745,7 +707,6 @@
                                               stroke-linecap="round"
                                               stroke-linejoin="round" />
 
-                                        <!-- बीच की लहरदार लाइन से दाईं ओर तीखा स्ट्रोक -->
                                         <path d="M 78 31 C 84 35, 90 29, 96 32 C 102 35, 108 29, 114 32 C 120 35, 126 29, 132 31 C 138 33, 143 28, 148 31 C 151 22, 152 14, 153 11 C 155 18, 163 25, 174 34"
                                               fill="none"
                                               stroke="#d81b60"

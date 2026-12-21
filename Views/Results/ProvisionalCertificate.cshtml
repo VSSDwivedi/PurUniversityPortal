@@ -138,6 +138,30 @@
                 print-color-adjust: exact;
             }
         }
+        .page {
+    width: 794px;
+    height: 1122px;
+}
+
+.cert {
+
+    transform: scale(.919, .825) translate(-14px, -14px);
+}
+
+@@media print {
+    html, body {
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .page {
+        margin: 0;
+        page-break-inside: avoid;
+    }
+}
     </style>
 </head>
 <body>
@@ -187,23 +211,20 @@
             <img src="~/images/sign-prepared.png" onerror="this.style.display='none'" class="abs" style="left:110px; top:1090px; width:90px;" />
             <img src="~/images/sign-checked.png" onerror="this.style.display='none'" class="abs" style="left:340px; top:1110px; width:60px;" />
             <img src="~/images/sign-controller.png" onerror="this.style.display='none'" class="abs" style="left:610px; top:1140px; width:130px;" />
-            @* ===== SIGNATURES ===== *@
+          
 
-            @* Prepared by *@
             <div class="abs" style="left:70px; top:1095px; width:210px; text-align:center;">
                 <img src="~/images/1.png" onerror="this.style.visibility='hidden'" style="height:70px; max-width:170px; display:block; margin:0 auto -8px;" />
                 <div style="border-top:1.5px solid #111; width:180px; margin:0 auto 4px;"></div>
                 <div style="font:italic 700 19px 'Times New Roman',serif;">Prepared by</div>
             </div>
 
-            @* Checked by *@
             <div class="abs" style="left:300px; top:1095px; width:210px; text-align:center;">
                 <img src="~/images/2.png" onerror="this.style.visibility='hidden'" style="height:70px; max-width:170px; display:block; margin:0 auto -8px;" />
                 <div style="border-top:1.5px solid #111; width:180px; margin:0 auto 4px;"></div>
                 <div style="font:italic 700 19px 'Times New Roman',serif;">Checked by</div>
             </div>
 
-            @* Controller of Examinations *@
             <div class="abs" style="left:560px; top:1095px; width:260px; text-align:center;">
                 <img src="~/images/4.png" onerror="this.style.visibility='hidden'" style="height:70px; max-width:200px; display:block; margin:0 auto -8px;" />
                 <div style="border-top:1.5px solid #111; width:230px; margin:0 auto 4px;"></div>

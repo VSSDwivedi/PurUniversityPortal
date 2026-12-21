@@ -68,11 +68,9 @@
             min-height: 788px;
             background-color: #ffffff;
             padding: 36px 52px 44px 52px;
-            /* Border design (same as Academic Transcript) */
             border-width: 19px;
             border-style: solid;
             border-color: #fff;
-            /* border-image is loaded from ~/css/pu-border.css (copied from Result view) */
             box-shadow: 0 20px 45px rgba(0, 0, 0, 0.14);
             display: flex;
             flex-direction: column;
@@ -91,7 +89,6 @@
             z-index: 1;
             pointer-events: none;
         }
-        /* Faint Centered Watermark behind the body text */
         .certificate-watermark {
             position: absolute;
             top: 57%;
@@ -112,8 +109,6 @@
             z-index: 2;
             width: 100%;
         }
-
-        /* Top Bar: Book No. & Sl. No. */
         .top-meta-bar {
             display: flex;
             justify-content: space-between;
@@ -125,8 +120,6 @@
             color: #111111;
             margin-bottom: 18px;
         }
-
-        /* Header Section: Logo on left + Bold Condensed University Title on right */
         .header-section {
             display: flex;
             align-items: center;
@@ -150,7 +143,8 @@
         .header-text-block {
             text-align: center;
             flex: 1;
-            padding-right: 40px; /* Visual optical centering matching reference */
+            padding-right: 40px;
+
         }
 
         .univ-title-line1 {
@@ -181,7 +175,7 @@
             margin: 0;
         }
 
-        /* Main Certificate Heading */
+
         .cert-heading-wrap {
             text-align: center;
             margin: 18px 0 22px 0;
@@ -200,8 +194,6 @@
             line-height: 1.1;
             margin: 0;
         }
-
-        /* Right-Aligned Roll No & Enrollment No Block */
         .roll-enrollment-block {
             display: flex;
             justify-content: flex-end;
@@ -217,8 +209,6 @@
             line-height: 1.75;
             color: #111111;
         }
-
-        /* Body Text & Underlined Fill-In Fields */
         .cert-body {
             font-family: 'Crimson Pro', 'Times New Roman', Times, serif;
             font-style: italic;
@@ -295,7 +285,6 @@
                 width: 215px;
             }
 
-        /* Footer Section: Dated on Left, Signature & Registrar on Right */
         .cert-footer {
             position: relative;
             z-index: 2;
@@ -348,7 +337,6 @@
             letter-spacing: 0.3px;
         }
 
-        /* Editable Field Highlighting Mode (Screen only) */
         [contenteditable="true"] {
             outline: none;
             border-radius: 3px;
@@ -365,12 +353,7 @@
                 box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.35);
             }
 
-        /* body.highlight-fields [contenteditable="true"] {
-              background-color: rgba(250, 204, 21, 0.22);
-              box-shadow: inset 0 -1px 0 rgba(202, 138, 4, 0.45);
-            } */
-
-        /* Print Configuration: Crisp Borderless Single-Page Output */
+      
         @@page {
             size: A4 portrait;
             size: 210mm 215mm;
@@ -401,7 +384,6 @@
             }
 
             .certificate-sheet {
-                /* border (19px x 2) added to previous 1020px / 1035px */
                 width: 1058px !important;
                 min-width: 1058px !important;
                 height: 1073px !important;
@@ -412,7 +394,6 @@
                 display: flex !important;
                 flex-direction: column !important;
                 justify-content: space-between !important;
-                /* 1058px * 0.75 = ~793.5px (Exact 210mm Portrait width) */
                 zoom: 0.75;
                 page-break-inside: avoid !important;
                 break-inside: avoid !important;
@@ -425,21 +406,21 @@
 
             .certificate-container {
                 width: 100% !important;
-                height: 100vh !important; /* Exact 1 page ki height mein fit hoga */
-                padding: 12mm 18mm !important; /* Top-bottom padding kam ki hai taaki niche se na kate */
+                height: 100vh !important;
+                padding: 12mm 18mm !important; 
                 box-sizing: border-box !important;
                 box-shadow: none !important;
                 margin: 0 !important;
             }
 
             .footer-section {
-                margin-top: 25px !important; /* Pehle agar 50-60px tha to kam kar dein */
+                margin-top: 25px !important;
             }
         }
     </style>
 </head>
 <body class="highlight-fields">
-    <!-- Non-Printing Control Toolbar -->
+
     <header class="no-print sticky top-0 z-50 bg-slate-900 text-white shadow-md border-b border-slate-700">
         <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-center gap-3">
@@ -475,7 +456,7 @@
           Reset Text
         </button>
                 *@
-                <!-- Print Certificate Button -->
+
                 <button type="button"
                         onclick="window.print()"
                         class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow-sm transition flex items-center gap-2 cursor-pointer">
@@ -488,21 +469,21 @@
         </div>
     </header>
 
-    <!-- Printable Certificate Sheet Container -->
+
     <main class="certificate-wrapper">
         <section class="certificate-sheet pu-border" id="certificateSheet" aria-label="Migration Certificate">
-            <!-- Centered Faint University Logo Watermark -->
+
             @*    <img src="/assets/img/purvanchallogo.png" alt="" class="abs" style="left:340px; top:100px; width:202px; height:202px;" /> *@
             <img src="/assets/img/purvanchallogo.png"
                  alt="Purbanchal University Watermark"
                  class="certificate-watermark"
                  onerror="this.style.display='none'" />
 
-            <!-- Mohar / Seal (same as Academic Transcript) -->
+
             <img class="seal" src="~/images/mohar.jpg" alt="" />
 
             <div class="certificate-content">
-                <!-- 1. Top Meta Bar -->
+
                 <div class="top-meta-bar">
                     <div>
                         Book No. <span contenteditable="true" spellcheck="false">@Model.IssueNo</span>
@@ -512,7 +493,7 @@
                     </div>
                 </div>
 
-                <!-- 2. University Header with Uploaded Logo on Left & Bold Condensed Title on Right -->
+
                 <header class="header-section">
                     <img src="/assets/img/purvanchallogo.png"
                          alt="Purbanchal University Logo"
@@ -530,15 +511,11 @@
                         </p>
                     </div>
                 </header>
-
-                <!-- 3. Centered Underlined Serif Title -->
                 <div class="cert-heading-wrap">
                     <h1 class="cert-heading" contenteditable="true" spellcheck="false">
                         MIGRATION CERTIFICATE
                     </h1>
                 </div>
-
-                <!-- 4. Right-Aligned Roll No & Enrollment No Block -->
                 <div class="roll-enrollment-block">
                     <div class="roll-enrollment-inner">
                         <div>
@@ -549,16 +526,12 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- 5. Certificate Body Paragraph Matching Exact Phrasing & Underlined Fields -->
                 <div class="cert-body">
-                    <!-- Line 1 -->
                     <div class="body-line indent">
                         <span class="static-label">This is to certify that Km./Smt./Sri.</span>
                         <span class="fill-field grow" contenteditable="true" spellcheck="false">@(!string.IsNullOrWhiteSpace(name) ? System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(name.ToLower()) : "")</span>
                     </div>
 
-                    <!-- Line 2 -->
                     <div class="body-line">
                         <span class="static-label">Roll No.</span>
                         <span class="fill-field w-roll" contenteditable="true" spellcheck="false">@roll</span>
@@ -567,7 +540,6 @@
                         <span class="static-label">College/Institution</span>
                     </div>
 
-                    <!-- Line 3 -->
                     <div class="body-line">
                         <span class="fill-field w-campus" contenteditable="true" spellcheck="false">@(!string.IsNullOrWhiteSpace(Model.CollegeName) ? System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(Model.CollegeName.ToLower()) : "")</span>
                         <span class="static-label">Passed the</span>
@@ -575,20 +547,17 @@
                         <span class="static-label">Examination</span>
                     </div>
 
-                    <!-- Line 4 -->
                     <div class="body-line">
                         <span class="static-label">of <span contenteditable="true" spellcheck="false">@Model.ExamDate?.ToString("yyyy")</span> with the subject(s)</span>
                         <span class="fill-field w-subject" contenteditable="true" spellcheck="false">Ayurvedic</span>
                     </div>
 
-                    <!-- Line 5 -->
                     <div class="body-line">
                         <span class="static-label">and that he/she was placed in</span>
                         <span class="fill-field w-div1" contenteditable="true" spellcheck="false">@(!string.IsNullOrWhiteSpace(division) ? System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(division.ToLower()) : "")</span>
                         <span class="static-label">Division in</span>
                     </div>
 
-                    <!-- Line 6 -->
                     <div class="body-line">
                         <span class="static-label">Theory and</span>
                         <span class="fill-field w-div2" contenteditable="true" spellcheck="false">@(!string.IsNullOrWhiteSpace(division) ? System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(division.ToLower()) : "")</span>
@@ -597,7 +566,7 @@
                 </div>
             </div>
 
-            <!-- 7. Footer: Dated on Bottom Left & Signature + Registrar on Bottom Right -->
+
             <footer class="cert-footer">
                 <div class="dated-block">
                     <span>Dated</span>
@@ -605,7 +574,7 @@
                 </div>
 
                 <div class="registrar-block">
-                    <!-- Blue Fountain-Pen Style Handwritten Signature SVG -->
+
                     <svg class="signature-svg"
                          viewBox="0 0 220 75"
                          fill="none"
@@ -628,7 +597,7 @@
     </main>
 
     <script>
-        // Store initial HTML of the certificate sheet so the user can reset anytime
+
         const initialSheetHTML = document.getElementById('certificateSheet').innerHTML;
 
         // Toggle subtle yellow highlight indicator on editable fields (never visible in print)
@@ -649,12 +618,12 @@
         //   }
         // }
 
-        // Restore original certificate text and fields
+
         function resetCertificate() {
           document.getElementById('certificateSheet').innerHTML = initialSheetHTML;
         }
 
-        // Prevent Enter key from breaking single-line underlined fields into multi-line blocks
+
         document.addEventListener('keydown', function (e) {
           if (
             e.key === 'Enter' &&

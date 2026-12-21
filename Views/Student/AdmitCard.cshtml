@@ -3,7 +3,105 @@
     ViewData["Title"] = "Exam Card / Admit Card - " + Model.RollNumber;
     Layout = "_StudentLayout";
 }
+<style>
+    @@media print {
+        @@page {
+            size: A4 portrait;
+            margin: 0;
+        }
 
+        html, body {
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 210mm;
+            background: #fff !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+            body *:not(:has(.admitcard-container)):not(.admitcard-container):not(.admitcard-container *) {
+                display: none !important;
+            }
+            body *:has(.admitcard-container) {
+                display: block !important;
+                position: static !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+                max-width: none !important;
+                min-height: 0 !important;
+                border: 0 !important;
+                transform: none !important;
+            }
+
+        .admitcard-container {
+            position: relative !important;
+            box-sizing: border-box !important;
+            display: flex !important;
+            flex-direction: column;
+            width: 210mm !important;
+            max-width: none !important;
+            min-height: 296mm !important;
+            margin: 0 !important;
+            padding: 8mm !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+        }
+            .admitcard-container > .row:last-child {
+                margin-top: auto !important;
+            }
+        html, body {
+            height: auto !important;
+            min-height: 0 !important;
+        }
+
+        .admitcard-container {
+            height: 292mm !important;
+            min-height: 0 !important;
+            padding: 6mm !important;
+            overflow: hidden !important;
+            break-inside: avoid;
+            page-break-after: avoid;
+        }
+
+        .admit-card-header {
+            padding-bottom: 4px !important;
+            margin-bottom: 6px !important;
+        }
+
+            .admit-card-header img {
+                max-width:750px !important;
+                margin-bottom: 2px !important;
+            }
+
+        .admitcard-container .mb-4 {
+            margin-bottom: 8px !important;
+        }
+
+        .admitcard-container .mb-3 {
+            margin-bottom: 6px !important;
+        }
+
+        .admitcard-container .p-3 {
+            padding: 6px 10px !important;
+        }
+
+        .admitcard-container table {
+            font-size: 11px !important;
+        }
+
+       .admitcard-container table td,
+       .admitcard-container table th
+       {
+                padding: 2px 4px !important;
+                font-size: 15px;
+       }
+        .admitcard-container ol {
+            font-size: 15px;
+            line-height: 1.35;
+        }
+    }
+</style>
 <div class="d-flex justify-content-between align-items-center mb-3 no-print">
     <div>
         <h5 class="fw-bold text-primary mb-0"><i class="fa-solid fa-id-card me-2"></i> Purbanchal University Exam Card / Admit Card</h5>
