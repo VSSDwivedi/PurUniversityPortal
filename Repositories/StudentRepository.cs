@@ -13,8 +13,7 @@ namespace UniversityExamSystem.Repositories
         Task<Student?> GetByRegistrationNumberAsync(string registrationNumber);
         Task<Student?> GetByUniqueIdAsync(string studentUniqueId);
         Task<Student?> TrackRegistrationAsync(string applicationNumberOrEmail);
-        Task<List<Student>> GetStudentsAsync(int? collegeId = null, int? programId = null, int? semesterId = null, string? status = null, string? search = null);
-        Task<(bool success, string regNumber)> VerifyRegistrationAsync(int studentId, string status, string remarks, int verifiedBy);
+        Task<List<Student>> GetStudentsAsync(int? collegeId = null, int? programId = null, int? semesterId = null, string? status = null, string? search = null, int? facultyId = null);        Task<(bool success, string regNumber)> VerifyRegistrationAsync(int studentId, string status, string remarks, int verifiedBy);
         Task<bool> UpdateProfileAsync(Student student);
         Task<DataTable> ExportStudentsToDataTableAsync(int? collegeId = null, int? programId = null);
         Task<int> AddStudentDocumentAsync(StudentDocument doc);
@@ -133,30 +132,36 @@ namespace UniversityExamSystem.Repositories
             return null;
         }
 
-        public async Task<List<Student>> GetStudentsAsync(int? collegeId = null, int? programId = null, int? semesterId = null, string? status = null, string? search = null)
+        public async Task<List<Student>> GetStudentsAsync(int? collegeId = null, int? programId = null, int? semesterId = null, string? status = null, string? search = null, int? facultyId = null)
         {
             var sql = @"
-                SELECT s.StudentId, s.StudentUniqueId, s.RegistrationNumber, s.RollNumber, s.FullName,s.FatherName,
-                       s.DateOfBirth, s.Gender, s.Email, s.MobileNumber, s.Address,
-                       s.FacultyId, f.FacultyName, s.ProgramId, p.ProgramName, p.ProgramCode,
-                       s.CollegeId, c.CollegeName, c.CollegeCode, s.AcademicYearId, ay.YearName AS AcademicYear,
-                       s.CurrentSemesterId, sem.SemesterName AS CurrentSemester, s.PreviousQualification,
-                       s.PhotoUrl, s.IdentityDocumentUrl, s.RegistrationStatus, s.VerificationRemarks,
-                       s.VerifiedDate, s.CreatedDate, sr.ApplicationNumber, sr.Status AS RegistrationAppStatus
-                FROM dbo.Students s
-                JOIN dbo.Faculties f ON s.FacultyId = f.FacultyId
-                JOIN dbo.Programs p ON s.ProgramId = p.ProgramId
-                JOIN dbo.Colleges c ON s.CollegeId = c.CollegeId
-                JOIN dbo.AcademicYears ay ON s.AcademicYearId = ay.AcademicYearId
-                JOIN dbo.Semesters sem ON s.CurrentSemesterId = sem.SemesterId
-                LEFT JOIN dbo.StudentRegistrations sr ON s.StudentId = sr.StudentId
-                WHERE s.IsActive = 1";
+        SELECT s.StudentId, s.StudentUniqueId, s.RegistrationNumber, s.RollNumber, s.FullName, s.FatherName,
+               s.DateOfBirth, s.Gender, s.Email, s.MobileNumber, s.Address,
+               s.FacultyId, f.FacultyName, s.ProgramId, p.ProgramName, p.ProgramCode,
+               s.CollegeId, c.CollegeName, c.CollegeCode, s.AcademicYearId, ay.YearName AS AcademicYear,
+               s.CurrentSemesterId, sem.SemesterName AS CurrentSemester, s.PreviousQualification,
+               s.PhotoUrl, s.IdentityDocumentUrl, s.RegistrationStatus, s.VerificationRemarks,
+               s.VerifiedDate, s.CreatedDate, sr.ApplicationNumber, sr.Status AS RegistrationAppStatus
+        FROM dbo.Students s
+        JOIN dbo.Faculties f ON s.FacultyId = f.FacultyId
+        JOIN dbo.Programs p ON s.ProgramId = p.ProgramId
+        JOIN dbo.Colleges c ON s.CollegeId = c.CollegeId
+        JOIN dbo.AcademicYears ay ON s.AcademicYearId = ay.AcademicYearId
+        JOIN dbo.Semesters sem ON s.CurrentSemesterId = sem.SemesterId
+        LEFT JOIN dbo.StudentRegistrations sr ON s.StudentId = sr.StudentId
+        WHERE s.IsActive = 1";
 
             var parameters = new List<SqlParameter>();
+
             if (collegeId.HasValue)
             {
                 sql += " AND s.CollegeId = @CollegeId";
                 parameters.Add(new SqlParameter("@CollegeId", collegeId.Value));
+            }
+            if (facultyId.HasValue)
+            {
+                sql += " AND s.FacultyId = @FacultyId";
+                parameters.Add(new SqlParameter("@FacultyId", facultyId.Value));
             }
             if (programId.HasValue)
             {
@@ -175,15 +180,14 @@ namespace UniversityExamSystem.Repositories
             }
             if (!string.IsNullOrWhiteSpace(search))
             {
-                sql += " AND (s.FullName LIKE @Search OR s.StudentUniqueId LIKE @Search OR s.RegistrationNumber LIKE @Search OR s.Email LIKE @Search)";
-                parameters.Add(new SqlParameter("@Search", $"%{search}%"));
+                sql += " AND (s.FullName LIKE @Search OR s.StudentUniqueId LIKE @Search OR s.RegistrationNumber LIKE @Search OR s.Email LIKE @Search OR f.FacultyName LIKE @Search)";
+                parameters.Add(new SqlParameter("@Search", $"%{search.Trim()}%"));
             }
 
             sql += " ORDER BY s.CreatedDate DESC";
 
             return await _db.ExecuteReaderListAsync(sql, MapStudentProfile, CommandType.Text, parameters.ToArray());
         }
-
         public async Task<(bool success, string regNumber)> VerifyRegistrationAsync(int studentId, string status, string remarks, int verifiedBy)
         {
             using var conn = _db.CreateConnection();

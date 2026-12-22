@@ -4,6 +4,10 @@
     ViewData["Title"] = "Student Records Master";
     Layout = "_AdminLayout";
 
+    var faculties = ViewBag.Faculties as List<Faculty>
+                ?? new List<Faculty>();
+
+    int? selFac = ViewBag.SelectedFaculty;
     var colleges = ViewBag.Colleges as List<College>
                    ?? new List<College>();
 
@@ -51,7 +55,7 @@
                asp-route-programId="@selProg"
                asp-route-semesterId="@selSem"
                asp-route-status="@selStatus"
-               asp-route-search="@search"
+               asp-route-search="@search" asp-route-facultyId="@selFac"
                class="btn btn-success btn-sm fw-bold">
 
                 <i class="fa-solid fa-file-excel me-1"></i>
@@ -122,6 +126,16 @@
                     </select>
                 }
 
+            </div><div class="col-md-2">
+                <select name="facultyId" class="form-select form-select-sm">
+                    <option value="">-- All Faculties --</option>
+                    @foreach (var f in faculties)
+                    {
+                        <option value="@f.FacultyId" selected="@(selFac == f.FacultyId)">
+                            @f.FacultyName
+                        </option>
+                    }
+                </select>
             </div>
             <div class="col-md-2">
 
@@ -203,6 +217,7 @@
                     <th>Father Name</th>
                     <th>Registration No</th>
                     <th>College / Campus</th>
+                    <th>Faculty</th>
                     <th>Program & Sem</th>
                     <th>Mobile</th>
                     <th>Status</th>
@@ -265,6 +280,9 @@
 
                             <td>
                                 @s.CollegeName
+                            </td>
+                              <td>
+                                @s.FacultyName
                             </td>
 
                             <td>

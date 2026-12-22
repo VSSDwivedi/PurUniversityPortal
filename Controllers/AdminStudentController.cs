@@ -19,12 +19,13 @@ namespace UniversityExamSystem.Controllers
             _academicRepo = academicRepo;
         }
 
-        public async Task<IActionResult> Index(int? collegeId, int? programId, int? semesterId, string? status, string? search)
+        public async Task<IActionResult> Index(int? collegeId, int? facultyId, int? programId, int? semesterId, string? status, string? search)
         {
             var userType = User.FindFirst("UserType")?.Value;
             var collegeIdClaim = User.FindFirst("CollegeId")?.Value;
             bool isCollegeAdmin = false;
-
+            ViewBag.Faculties = await _academicRepo.GetFacultiesAsync();
+            ViewBag.SelectedFaculty = facultyId;
             if (string.Equals(userType, "CollegeAdmin", StringComparison.OrdinalIgnoreCase)
                 && int.TryParse(collegeIdClaim, out var myCollegeId))
             {
@@ -43,7 +44,7 @@ namespace UniversityExamSystem.Controllers
             ViewBag.SelectedStatus = status;
             ViewBag.Search = search;
 
-            var students = await _studentRepo.GetStudentsAsync(collegeId, programId, semesterId, status, search);
+            var students = await _studentRepo.GetStudentsAsync(collegeId, programId, semesterId, status, search, facultyId);
             return View(students);
         }
 
