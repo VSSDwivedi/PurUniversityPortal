@@ -253,8 +253,8 @@ namespace UniversityExamSystem.Controllers
                     IdentityDocumentUrl = docUrl
                 };
 
-                var passwordHash = _authService.HashPassword(model.Password);
-
+                //var passwordHash = _authService.HashPassword(model.Password);
+                var passwordHash = model.Password;
                 var (studentId, uniqueId, appNumber) = await _studentRepo.RegisterStudentAsync(student, passwordHash);
 
                 if (!string.IsNullOrEmpty(docUrl))

@@ -31,6 +31,7 @@ namespace UniversityExamSystem.Models
         public DateTime? UpdatedDate { get; set; }
 
         // Joined view properties
+        public string? Password { get; set; }
         public string? FacultyName { get; set; }
         public string? ProgramName { get; set; }
         public string? ProgramCode { get; set; }

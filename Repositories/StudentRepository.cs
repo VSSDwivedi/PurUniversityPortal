@@ -134,23 +134,41 @@ namespace UniversityExamSystem.Repositories
 
         public async Task<List<Student>> GetStudentsAsync(int? collegeId = null, int? programId = null, int? semesterId = null, string? status = null, string? search = null, int? facultyId = null)
         {
+            /* var sql = @"
+         SELECT s.StudentId, s.StudentUniqueId, s.RegistrationNumber, s.RollNumber, s.FullName, s.FatherName,
+                s.DateOfBirth, s.Gender, s.Email, s.MobileNumber, s.Address,
+                s.FacultyId, f.FacultyName, s.ProgramId, p.ProgramName, p.ProgramCode,
+                s.CollegeId, c.CollegeName, c.CollegeCode, s.AcademicYearId, ay.YearName AS AcademicYear,
+                s.CurrentSemesterId, sem.SemesterName AS CurrentSemester, s.PreviousQualification,
+                s.PhotoUrl, s.IdentityDocumentUrl, s.RegistrationStatus, s.VerificationRemarks,
+                s.VerifiedDate, s.CreatedDate, sr.ApplicationNumber, sr.Status AS RegistrationAppStatus
+         FROM dbo.Students s
+         JOIN dbo.Faculties f ON s.FacultyId = f.FacultyId
+         JOIN dbo.Programs p ON s.ProgramId = p.ProgramId
+         JOIN dbo.Colleges c ON s.CollegeId = c.CollegeId
+         JOIN dbo.AcademicYears ay ON s.AcademicYearId = ay.AcademicYearId
+         JOIN dbo.Semesters sem ON s.CurrentSemesterId = sem.SemesterId
+         LEFT JOIN dbo.StudentRegistrations sr ON s.StudentId = sr.StudentId
+         WHERE s.IsActive = 1";*/
             var sql = @"
-        SELECT s.StudentId, s.StudentUniqueId, s.RegistrationNumber, s.RollNumber, s.FullName, s.FatherName,
-               s.DateOfBirth, s.Gender, s.Email, s.MobileNumber, s.Address,
-               s.FacultyId, f.FacultyName, s.ProgramId, p.ProgramName, p.ProgramCode,
-               s.CollegeId, c.CollegeName, c.CollegeCode, s.AcademicYearId, ay.YearName AS AcademicYear,
-               s.CurrentSemesterId, sem.SemesterName AS CurrentSemester, s.PreviousQualification,
-               s.PhotoUrl, s.IdentityDocumentUrl, s.RegistrationStatus, s.VerificationRemarks,
-               s.VerifiedDate, s.CreatedDate, sr.ApplicationNumber, sr.Status AS RegistrationAppStatus
-        FROM dbo.Students s
-        JOIN dbo.Faculties f ON s.FacultyId = f.FacultyId
-        JOIN dbo.Programs p ON s.ProgramId = p.ProgramId
-        JOIN dbo.Colleges c ON s.CollegeId = c.CollegeId
-        JOIN dbo.AcademicYears ay ON s.AcademicYearId = ay.AcademicYearId
-        JOIN dbo.Semesters sem ON s.CurrentSemesterId = sem.SemesterId
-        LEFT JOIN dbo.StudentRegistrations sr ON s.StudentId = sr.StudentId
-        WHERE s.IsActive = 1";
-
+SELECT s.StudentId, s.StudentUniqueId, s.RegistrationNumber, s.RollNumber, s.FullName, s.FatherName,
+       s.DateOfBirth, s.Gender, s.Email, s.MobileNumber, s.Address,
+       s.FacultyId, f.FacultyName, s.ProgramId, p.ProgramName, p.ProgramCode,
+       s.CollegeId, c.CollegeName, c.CollegeCode, s.AcademicYearId, ay.YearName AS AcademicYear,
+       s.CurrentSemesterId, sem.SemesterName AS CurrentSemester, s.PreviousQualification,
+       s.PhotoUrl, s.IdentityDocumentUrl, s.RegistrationStatus, s.VerificationRemarks,
+       s.VerifiedDate, s.CreatedDate, sr.ApplicationNumber, sr.Status AS RegistrationAppStatus,
+       CASE WHEN u.PasswordHash LIKE '$2%' THEN 'Encrypted'
+            ELSE u.PasswordHash END AS Password
+FROM dbo.Students s
+JOIN dbo.Faculties f ON s.FacultyId = f.FacultyId
+JOIN dbo.Programs p ON s.ProgramId = p.ProgramId
+JOIN dbo.Colleges c ON s.CollegeId = c.CollegeId
+JOIN dbo.AcademicYears ay ON s.AcademicYearId = ay.AcademicYearId
+JOIN dbo.Semesters sem ON s.CurrentSemesterId = sem.SemesterId
+LEFT JOIN dbo.StudentRegistrations sr ON s.StudentId = sr.StudentId
+LEFT JOIN dbo.Users u ON u.UserId = s.UserId
+WHERE s.IsActive = 1";
             var parameters = new List<SqlParameter>();
 
             if (collegeId.HasValue)
@@ -336,9 +354,20 @@ namespace UniversityExamSystem.Repositories
                 VerificationRemarks = r.IsDBNull(r.GetOrdinal("VerificationRemarks")) ? null : r.GetString(r.GetOrdinal("VerificationRemarks")),
                 VerifiedDate = r.IsDBNull(r.GetOrdinal("VerifiedDate")) ? null : r.GetDateTime(r.GetOrdinal("VerifiedDate")),
                 CreatedDate = r.GetDateTime(r.GetOrdinal("CreatedDate")),
+                Password = HasColumn(r, "Password") ? r["Password"] as string : null,
                 ApplicationNumber = r.IsDBNull(r.GetOrdinal("ApplicationNumber")) ? null : r.GetString(r.GetOrdinal("ApplicationNumber")),
                 RegistrationAppStatus = r.IsDBNull(r.GetOrdinal("RegistrationAppStatus")) ? null : r.GetString(r.GetOrdinal("RegistrationAppStatus"))
             };
+        }
+
+        private static bool HasColumn(IDataRecord r, string name)
+        {
+            for (int i = 0; i < r.FieldCount; i++)
+            {
+                if (r.GetName(i).Equals(name, StringComparison.OrdinalIgnoreCase))
+                    return true;
+            }
+            return false;
         }
     }
 }

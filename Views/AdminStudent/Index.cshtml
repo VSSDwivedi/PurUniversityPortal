@@ -215,6 +215,11 @@
                     <th>Student ID</th>
                     <th>Candidate Name</th>
                     <th>Father Name</th>
+                    <th>Email</th>
+                    @if (!isCollegeAdmin)
+                    {
+                        <th>Password</th>
+                    }
                     <th>Registration No</th>
                     <th>College / Campus</th>
                     <th>Faculty</th>
@@ -246,10 +251,6 @@
                                     @s.FullName
                                 </div>
 
-                                <small class="text-muted">
-                                    @s.Email
-                                </small>
-
                             </td>
 
                             <td>
@@ -259,6 +260,26 @@
                                 </div>
 
                             </td>
+                              <td>
+
+                                <div class="fw-bold text-dark">
+                                    @s.Email
+                                </div>
+
+                            </td>
+                            @if (!isCollegeAdmin)
+                            {
+                                <td>
+                                    @if (s.Password == "Encrypted")
+                                    {
+                                        <span class="badge bg-secondary">Encrypted</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="fw-bold text-dark">@s.Password</span>
+                                    }
+                                </td>
+                            }
 
                             <td>
 
