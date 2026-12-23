@@ -88,8 +88,8 @@
         .seal {
             position: absolute;
             left: 47%;
-            top: 13mm;
-            width: 40mm;
+            top: 15mm;
+            width: 34mm;
             transform: translateX(-50%);
             opacity: .35;
             mix-blend-mode: multiply;
@@ -267,7 +267,7 @@
 
             .marks th {
                 text-align: center;
-                font-weight: 700;
+                font-weight: 800;
                 text-transform: uppercase;
                 font-size: 12px;
                 padding: 9px 5px;
@@ -281,7 +281,7 @@
 
             .marks td.n {
                 text-align: center;
-                font-weight: 500;
+                font-weight: 600;
                 width: 46px;
                 color: #0d0d0d;
                 font-size: larger;
@@ -289,25 +289,24 @@
 
             .marks td.s {
                 text-align: left;
-                font-weight: 500;
+                font-weight: 600;
                 text-transform: uppercase;
                 border-top: 0;
                 border-bottom: 0;
-                color: #0b0a0a;
-                font-size: larger;
+                color: #000000f0;
+                font-size: 15px;
             }
-
             .marks tbody td.n {
                 border-top: 0;
                 border-bottom: 0;
             }
 
             .marks tr.tot td {
-                font-weight: 600;
+                font-weight: 900;
                 text-align: center;
                 border-top: 1.5px solid #000;
                 border-bottom: 1.5px solid #000;
-                font-size: 14px;
+                font-size: 15px;
             }
 
                 .marks tr.tot td.s {
@@ -351,6 +350,7 @@
                 border: 1.3px solid #000;
                 height: 19px;
                 text-align: center;
+                font-weight: 600;
                 padding: 7px 3px;
                 font-size: 14px;
             }
@@ -369,6 +369,7 @@
                 text-align: center;
                 line-height: 1.2;
                 padding: 14px 3px;
+                font-weight: 600;
                 border-bottom: 1.5px solid #000;
 font-size:14px;
             }
@@ -399,11 +400,12 @@ font-size:14px;
             .b-right td.k {
                 text-align: right;
                 width: 52%;
+                font-weight: 600;
             }
 
             .b-right td.v {
                 text-align: center;
-                font-weight: 700;
+                font-weight: 800;
                 font-size:14px;
             }
 
@@ -418,6 +420,7 @@ font-size:14px;
 
             .footer .sig {
                 text-align: center;
+                font-weight:800;
                 // min-width: 38mm;
             }
 
@@ -534,7 +537,7 @@ font-size:14px;
                 <table>
                     <tr>
                         <td class="lbl">Student's Name</td>
-                        <td class="val" style="width:36%">@Model.StudentName</td>
+                        <td class="val" style="width:36%;font-weight: 800;">@Model.StudentName</td>
                         <td class="lbl">Registration No.</td>
                         <td class="val">@Model.RegistrationNumber</td>
                     </tr>
@@ -547,7 +550,7 @@ font-size:14px;
                     <tr>
                         <td class="lbl">Examination</td>
                         <td class="val">@Model.ProgramName (@Model.ProgramCode) @* &ndash; @Model.ExamName  (not in original) *@</td>
-                        <td class="lbl"><b>Course Duration</b></td>
+                        <td class="lbl"><b style="font-weight: 800;">Course Duration</b></td>
                         <td class="val">@duration</td>
                     </tr>
                 </table>
@@ -585,7 +588,7 @@ font-size:14px;
                             <td class="n">@Fmt(fF * (practOnly ? PractPassPct : PassPct))</td>
                             <td class="n">@(iF > 0 ? Fmt(i) : "-")</td>
                             <td class="n">@Fmt(e + p)</td>
-                            <td class="n" style="text-align: center; font-weight: 700; text-transform: uppercase; font-size: 14px; padding: 9px 5px;">@Fmt(Convert.ToDouble(sub.TotalMarks))</td>
+                            <td class="n" style="text-align: center; font-weight: 900; text-transform: uppercase; font-size: 15px; padding: 9px 5px;">@Fmt(Convert.ToDouble(sub.TotalMarks))</td>
                         </tr>
                     }
                     <tr class="fill"><td class="s"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td></tr>
@@ -651,7 +654,7 @@ font-size:14px;
 
             <!-- FOOTER -->
             <div class="footer z">
-                <div>
+                <div style="font-weight:800;">
                     Date of Issue: @issueDate.ToString("dd MMM., yyyy")
                     @* QR code - not in original transcript
                     @if (!string.IsNullOrEmpty(Model.GradeSheetQrCodeBase64))

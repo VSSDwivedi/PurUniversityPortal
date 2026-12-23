@@ -30,7 +30,12 @@ namespace UniversityExamSystem.Models
         public int? ApprovedBy { get; set; }
         public DateTime? ApprovedDate { get; set; }
     }
-
+    public class TranscriptInfo
+    {
+        public string? FacultyName { get; set; }
+        public int DurationYears { get; set; }
+        public string? SessionName { get; set; }
+    }
     public class Result
     {
         public int ResultId { get; set; }

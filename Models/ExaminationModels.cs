@@ -26,7 +26,19 @@ namespace UniversityExamSystem.Models
         public bool IsActive { get; set; } = true;
         public int TotalApplicants { get; set; }
     }
-
+    public class DivisionSummary
+    {
+        public decimal? TheoryObtained { get; set; }
+        public decimal? TheoryFull { get; set; }
+        public string? TheoryDivision { get; set; }
+        public decimal? PracticalObtained { get; set; }
+        public decimal? PracticalFull { get; set; }
+        public string? PracticalDivision { get; set; }
+        public decimal? OverallObtained { get; set; }
+        public decimal? OverallFull { get; set; }
+        public string? OverallDivision { get; set; }
+        public string? ProgramCategory { get; set; }
+    }
     public class ExaminationApplication
     {
         public int ApplicationId { get; set; }

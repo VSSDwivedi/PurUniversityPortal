@@ -15,7 +15,11 @@ namespace UniversityExamSystem.Repositories
         Task<List<Result>> GetResultsByExamAsync(int? examId = null, int? collegeId = null, int? programId = null);
         Task<List<Result>> GetStudentResultsHistoryAsync(int studentId);
         Task<DataTable> ExportResultsToDataTableAsync(int examId, int? collegeId = null, int? programId = null);
-    }
+        Task<DivisionSummary?> GetDivisionSummaryAsync(int studentId, int? examinationId);
+        Task<TranscriptInfo?> GetTranscriptInfoAsync(int resultId);
+        
+
+        }
 
     public class ResultRepository : IResultRepository
     {
@@ -73,7 +77,59 @@ namespace UniversityExamSystem.Repositories
 
             return result;
         }
+        public async Task<DivisionSummary?> GetDivisionSummaryAsync(int studentId, int? examinationId)
+        {
+            return await _db.ExecuteReaderSingleAsync(
+                "dbo.sp_GetStudentDivisionSummary",
+                r =>
+                {
+                    decimal? Num(string c) => r[c] == DBNull.Value ? (decimal?)null : Convert.ToDecimal(r[c]);
+                    string? Text(string c) => r[c] as string;
 
+                    return new DivisionSummary
+                    {
+                        TheoryObtained = Num("TheoryObtained"),
+                        TheoryFull = Num("TheoryFull"),
+                        TheoryDivision = Text("TheoryDivision"),
+                        PracticalObtained = Num("PracticalObtained"),
+                        PracticalFull = Num("PracticalFull"),
+                        PracticalDivision = Text("PracticalDivision"),
+                        OverallObtained = Num("OverallObtained"),
+                        OverallFull = Num("OverallFull"),
+                        OverallDivision = Text("OverallDivision"),
+                        ProgramCategory = Text("ProgramCategory")
+                    };
+                },
+                CommandType.StoredProcedure,
+                new[]
+                {
+            new SqlParameter("@StudentId", studentId),
+            new SqlParameter("@ExaminationId", (object?)examinationId ?? DBNull.Value)
+                });
+        }
+
+        public async Task<TranscriptInfo?> GetTranscriptInfoAsync(int resultId)
+        {
+            const string sql = @"
+        SELECT f.FacultyName, p.DurationYears, ay.YearName
+        FROM dbo.Results r
+        JOIN dbo.Students s ON s.StudentId = r.StudentId
+        JOIN dbo.Programs p ON p.ProgramId = r.ProgramId
+        LEFT JOIN dbo.Faculties f ON f.FacultyId = p.FacultyId
+        LEFT JOIN dbo.AcademicYears ay ON ay.AcademicYearId = s.AcademicYearId
+        WHERE r.ResultId = @Id";
+
+            return await _db.ExecuteReaderSingleAsync(
+                sql,
+                r => new TranscriptInfo
+                {
+                    FacultyName = r["FacultyName"] as string,
+                    DurationYears = r["DurationYears"] == DBNull.Value ? 0 : Convert.ToInt32(r["DurationYears"]),
+                    SessionName = r["YearName"] as string
+                },
+                CommandType.Text,
+                new[] { new SqlParameter("@Id", resultId) });
+        }
         public async Task<Result?> GetResultByIdAsync(int resultId)
         {
             const string sql = @"

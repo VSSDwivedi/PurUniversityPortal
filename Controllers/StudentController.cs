@@ -142,7 +142,45 @@ namespace UniversityExamSystem.Controllers
 
             return RedirectToAction(nameof(Profile));
         }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> UpdatePhoto(IFormFile? photoFile)
+        {
+            var student = await GetCurrentStudentAsync();
+            if (student == null) return RedirectToAction("Login", "Account");
 
+            if (photoFile == null || photoFile.Length == 0 || photoFile.Length > 2 * 1024 * 1024)
+            {
+                TempData["ErrorMessage"] = "Please select a photo up to 2 MB.";
+                return RedirectToAction(nameof(Profile));
+            }
+
+            // Extension aur file ke andar ka data, dono check
+            var ext = Path.GetExtension(photoFile.FileName).ToLowerInvariant();
+            var header = new byte[4];
+            int read;
+            using (var stream = photoFile.OpenReadStream())
+            {
+                read = await stream.ReadAsync(header, 0, header.Length);
+            }
+
+            bool isJpg = (ext == ".jpg" || ext == ".jpeg") && read == 4
+                         && header[0] == 0xFF && header[1] == 0xD8 && header[2] == 0xFF;
+            bool isPng = ext == ".png" && read == 4
+                         && header[0] == 0x89 && header[1] == 0x50 && header[2] == 0x4E && header[3] == 0x47;
+
+            if (!isJpg && !isPng)
+            {
+                TempData["ErrorMessage"] = "Only JPG or PNG photos are allowed.";
+                return RedirectToAction(nameof(Profile));
+            }
+
+            student.PhotoUrl = await _fileService.SaveFileAsync(photoFile, "students");
+            await _studentRepo.UpdateProfileAsync(student);
+
+            TempData["SuccessMessage"] = "Profile photo updated successfully.";
+            return RedirectToAction(nameof(Profile));
+        }
         [HttpGet]
         public async Task<IActionResult> ApplyExam(int? examId)
         {

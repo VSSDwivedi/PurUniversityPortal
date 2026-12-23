@@ -538,6 +538,25 @@
             flex-wrap: wrap;
         }
     }
+
+    .sp .avatar-wrap {
+        position: relative;
+    }
+
+    .sp .photo-btn {
+        position: absolute;
+        right: 4px;
+        bottom: 4px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #fff;
+        color: var(--blue);
+        box-shadow: 0 4px 12px rgba(0,0,0,.3);
+        cursor: pointer;
+    }
 </style>
 
 <div class="sp">
@@ -549,7 +568,7 @@
                 <div class="avatar">
                     @if (!string.IsNullOrEmpty(Model.PhotoUrl))
                     {
-                        <img src="@Model.PhotoUrl" alt="Student Photo" class="w-100 h-100 object-fit-cover" />
+                        <img id="avatarImg" src="@Model.PhotoUrl" alt="Student Photo" class="w-100 h-100 object-fit-cover" />
                     }
                     else
                     {
@@ -558,6 +577,14 @@
                         </div>
                     }
                 </div>
+
+                <form asp-action="UpdatePhoto" method="post" enctype="multipart/form-data" id="photoForm">
+                    @Html.AntiForgeryToken()
+                    <label for="photoFile" class="photo-btn" title="Change photo">
+                        <i class="fa-solid fa-camera"></i>
+                    </label>
+                    <input type="file" id="photoFile" name="photoFile" accept=".jpg,.jpeg,.png" class="visually-hidden" />
+                </form>
             </div>
 
             <div>
@@ -840,4 +867,15 @@
             }
         });
     })();
+        document.getElementById('photoFile').addEventListener('change', function () {
+        var file = this.files[0];
+        if (!file) return;
+
+        if (file.size > 2 * 1024 * 1024) {
+            alert('Photo 2 MB se chhoti honi chahiye.');
+            this.value = '';
+            return;
+        }
+        document.getElementById('photoForm').submit();
+    });
 </script>

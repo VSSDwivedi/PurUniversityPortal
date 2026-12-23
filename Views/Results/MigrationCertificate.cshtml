@@ -19,6 +19,10 @@
     string division = Model.Percentage >= 60 ? "FIRST"
                     : Model.Percentage >= 50 ? "SECOND"
                     : "THIRD";
+    var summary = ViewBag.Division as DivisionSummary;
+    string subjects = summary?.ProgramCategory ?? "";
+    string theoryDivision = summary?.TheoryDivision ?? "---";
+    string practicalDivision = summary?.PracticalDivision ?? "---";
 }
 <!DOCTYPE html>
 <html lang="en">
@@ -89,13 +93,14 @@
             z-index: 1;
             pointer-events: none;
         }
+
         .certificate-watermark {
             position: absolute;
-            top: 57%;
-            left: 50%;
+            top: 58%;
+            left: 52%;
             transform: translate(-50%, -50%);
-            width: 350px;
-            height: 340px;
+            width: 419px;
+            height: 419px;
             object-fit: contain;
             opacity: 0.11;
             filter: grayscale(100%);
@@ -363,11 +368,8 @@
         @@media print {
             body {
                 background: #ffffff !important;
-                width: 210mm !important;
-                height: 215mm !important;
                 margin: 0 !important;
                 padding: 0 !important;
-                overflow: hidden !important;
             }
 
             .no-print {
@@ -375,46 +377,22 @@
             }
 
             .certificate-wrapper {
+                display: block !important;
                 padding: 0 !important;
                 margin: 0 !important;
-                display: block !important;
-                width: 210mm !important;
-                height: 215mm !important;
-                overflow: hidden !important;
+                overflow: visible !important;
             }
 
             .certificate-sheet {
-                width: 1058px !important;
-                min-width: 1058px !important;
-                height: 1073px !important;
-                min-height: 1073px !important;
-                box-shadow: none !important;
-                padding: 32px 48px 36px 48px !important;
                 margin: 0 !important;
-                display: flex !important;
-                flex-direction: column !important;
-                justify-content: space-between !important;
+                box-shadow: none !important;
                 zoom: 0.75;
-                page-break-inside: avoid !important;
                 break-inside: avoid !important;
             }
 
             [contenteditable="true"] {
                 background-color: transparent !important;
                 box-shadow: none !important;
-            }
-
-            .certificate-container {
-                width: 100% !important;
-                height: 100vh !important;
-                padding: 12mm 18mm !important; 
-                box-sizing: border-box !important;
-                box-shadow: none !important;
-                margin: 0 !important;
-            }
-
-            .footer-section {
-                margin-top: 25px !important;
             }
         }
     </style>
@@ -549,19 +527,17 @@
 
                     <div class="body-line">
                         <span class="static-label">of <span contenteditable="true" spellcheck="false">@Model.ExamDate?.ToString("yyyy")</span> with the subject(s)</span>
-                        <span class="fill-field w-subject" contenteditable="true" spellcheck="false">Ayurvedic</span>
+                        <span class="fill-field w-subject" contenteditable="true" spellcheck="false">@subjects</span>
                     </div>
 
                     <div class="body-line">
                         <span class="static-label">and that he/she was placed in</span>
-                        <span class="fill-field w-div1" contenteditable="true" spellcheck="false">@(!string.IsNullOrWhiteSpace(division) ? System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(division.ToLower()) : "")</span>
-                        <span class="static-label">Division in</span>
+                        <span class="fill-field w-div1" contenteditable="true" spellcheck="false">@theoryDivision</span>                        <span class="static-label">Division in</span>
                     </div>
 
                     <div class="body-line">
                         <span class="static-label">Theory and</span>
-                        <span class="fill-field w-div2" contenteditable="true" spellcheck="false">@(!string.IsNullOrWhiteSpace(division) ? System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(division.ToLower()) : "")</span>
-                        <span class="static-label">Division in Practical.</span>
+                        <span class="fill-field w-div2" contenteditable="true" spellcheck="false">@practicalDivision</span>                        <span class="static-label">Division in Practical.</span>
                     </div>
                 </div>
             </div>

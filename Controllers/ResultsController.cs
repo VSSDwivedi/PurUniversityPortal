@@ -112,7 +112,26 @@ namespace UniversityExamSystem.Controllers
 
             ViewBag.GradeScales = await _academicRepo.GetGradeScalesAsync();
             ViewBag.Settings = await _settingsRepo.GetAllSettingsAsync();
-            ViewBag.StudentPhoto = result.PhotoUrl; 
+            ViewBag.StudentPhoto = result.PhotoUrl;
+            var info = await _resultRepo.GetTranscriptInfoAsync(result.ResultId);
+            if (info != null)
+            {
+                ViewBag.Faculty = info.FacultyName;
+
+                if (info.DurationYears > 0)
+                    ViewBag.CourseDuration = $"{info.DurationYears} Years";
+
+                // "2022-2023" ya "2079/80" mein se pehla 4 digit wala saal
+                var match = System.Text.RegularExpressions.Regex.Match(info.SessionName ?? "", @"\d{4}");
+                if (match.Success)
+                {
+                    int start = int.Parse(match.Value);
+                    ViewBag.StartYear = start.ToString();
+
+                    if (info.DurationYears > 0)
+                        ViewBag.EndYear = (start + info.DurationYears).ToString();
+                }
+            }
             return View(result);
         }
         public async Task<IActionResult> ProvisionalCertificate(int id)
@@ -164,6 +183,7 @@ namespace UniversityExamSystem.Controllers
 
             var exam = await _examRepo.GetExaminationByIdAsync(result.ExaminationId); // property name check karein
             ViewBag.Examination = exam;
+            ViewBag.Division = await _resultRepo.GetDivisionSummaryAsync(result.StudentId, result.ExaminationId);
             return View(result);
         }
         [HttpGet]
@@ -183,6 +203,8 @@ namespace UniversityExamSystem.Controllers
 
             var exam = await _examRepo.GetExaminationByIdAsync(result.ExaminationId); // property name check karein
             ViewBag.Examination = exam;
+            var summary = await _resultRepo.GetDivisionSummaryAsync(result.StudentId, result.ExaminationId);
+            ViewBag.ProgramCategory = summary?.ProgramCategory;
             return View(result);
         }
     }
