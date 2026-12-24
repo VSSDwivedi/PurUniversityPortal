@@ -236,6 +236,8 @@
             .info-box td {
                 padding: 6px 0;
                 vertical-align: top;
+                color: black !important;
+                font-weight: 600;
             }
 
         .lbl {
@@ -247,7 +249,7 @@
 
         .val {
             font-size: 12px;
-            font-weight: bold;
+            font-weight: 800 !important;
             text-transform: uppercase;
         }
 
@@ -550,7 +552,7 @@ font-size:14px;
                     <tr>
                         <td class="lbl">Examination</td>
                         <td class="val">@Model.ProgramName (@Model.ProgramCode) @* &ndash; @Model.ExamName  (not in original) *@</td>
-                        <td class="lbl"><b style="font-weight: 800;">Course Duration</b></td>
+                        <td class="lbl"><b style="font-weight: 600;">Course Duration</b></td>
                         <td class="val">@duration</td>
                     </tr>
                 </table>
