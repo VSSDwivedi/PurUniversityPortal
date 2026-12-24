@@ -228,14 +228,28 @@
             // background: rgba(255, 255, 255, .7);
         }
 
+            .info-box td.lbl {
+                width: 1%; /* column sirf text jitna */
+                white-space: nowrap;
+                padding-right: 13px; /* label aur value ke beech gap */
+                font-size: 15px;
+                font-family: Arial, sans-serif;
+            }
+
+            .info-box td.val {
+                padding-right: 16px; /* value aur agle label ke beech gap */
+                font-size: 12px;
+                font-weight: 800 !important;
+                text-transform: uppercase;
+            }
             .info-box table {
                 width: 100%;
                 border-collapse: collapse;
             }
 
             .info-box td {
-                padding: 6px 0;
-                vertical-align: top;
+                padding: 7px 0;
+                vertical-align: baseline; /* label aur value ek line me */
                 color: black !important;
                 font-weight: 600;
             }
