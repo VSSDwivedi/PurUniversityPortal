@@ -223,28 +223,33 @@
             .info-box table {
                 width: 100%;
                 border-collapse: collapse;
+                table-layout: fixed;
             }
 
             .info-box td {
-                color: black;
+                color: #000;
                 padding: 6px 0;
-                vertical-align: top;
-                font-weight: 600;
+                vertical-align: baseline; /* label aur value ek line mein */
+                line-height: 1.35;
             }
 
         .lbl {
-            font-size: 15px;
-            font-family: Arial, sans-serif;
+            font-size: 14px;
+            font-weight: 700;
             white-space: nowrap;
-            padding-right: 8px;
         }
 
         .val {
-            font-size: 11px;
-            font-weight: bold;
+            font-size: 12px;
+            font-weight: 800;
             text-transform: uppercase;
+            overflow-wrap: break-word;
         }
 
+        .info-box td.val {
+            padding-left: 4px;
+            padding-right: 12px; /* agle column se gap */
+        }
         .marks {
             width: 100%;
             border-collapse: collapse;
@@ -538,28 +543,34 @@
                         }
                     </div>
                 </div>
-                <div class="info-box z">
-                    <table>
-                        <tr>
-                            <td class="lbl">Student's Name</td>
-                                <td class="val" style="width:36%;font-weight: 800;">@r.StudentName</td>
-                            <td class="lbl">Registration No.</td>
-                                <td class="val" style="font-weight: 800;">@r.RegistrationNumber</td>
-                        </tr>
-                        <tr>
-                            <td class="lbl">Campus</td>
-                                <td class="val" style="font-weight: 800;">@r.CollegeName</td>
-                            <td class="lbl">Faculty</td>
-                                <td class="val" style="font-weight: 800;">@faculty</td>
-                        </tr>
-                        <tr>
-                            <td class="lbl">Examination</td>
-                                <td class="val" style="font-weight: 800;">@r.ProgramName (@r.ProgramCode) @* &ndash; @r.ExamName  (not in original) *@</td>
-                            <td class="lbl">Course Duration</td>
-                                <td class="val" style="font-weight: 800;">@duration</td>
-                        </tr>
-                    </table>
-                </div>
+                    <div class="info-box z">
+                        <table>
+                            <colgroup>
+                                <col style="width:17%" />
+                                <col style="width:35%" />
+                                <col style="width:19%" />
+                                <col style="width:29%" />
+                            </colgroup>
+                            <tr>
+                                <td class="lbl">Student's Name</td>
+                                <td class="val">@r.StudentName</td>
+                                <td class="lbl">Registration No.</td>
+                                <td class="val">@r.RegistrationNumber</td>
+                            </tr>
+                            <tr>
+                                <td class="lbl">Campus</td>
+                                <td class="val">@r.CollegeName</td>
+                                <td class="lbl">Faculty</td>
+                                <td class="val">@faculty</td>
+                            </tr>
+                            <tr>
+                                <td class="lbl">Examination</td>
+                                <td class="val">@r.ProgramName (@r.ProgramCode)</td>
+                                <td class="lbl">Course Duration</td>
+                                <td class="val">@duration</td>
+                            </tr>
+                        </table>
+                    </div>
 
                 <!-- MARKS TABLE -->
                @* <table class="marks z">
