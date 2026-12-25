@@ -113,25 +113,16 @@ namespace UniversityExamSystem.Controllers
             ViewBag.GradeScales = await _academicRepo.GetGradeScalesAsync();
             ViewBag.Settings = await _settingsRepo.GetAllSettingsAsync();
             ViewBag.StudentPhoto = result.PhotoUrl;
+
             var info = await _resultRepo.GetTranscriptInfoAsync(result.ResultId);
             if (info != null)
             {
                 ViewBag.Faculty = info.FacultyName;
-
-                if (info.DurationYears > 0)
-                    ViewBag.CourseDuration = $"{info.DurationYears} Years";
-
-                // "2022-2023" ya "2079/80" mein se pehla 4 digit wala saal
-                var match = System.Text.RegularExpressions.Regex.Match(info.SessionName ?? "", @"\d{4}");
-                if (match.Success)
-                {
-                    int start = int.Parse(match.Value);
-                    ViewBag.StartYear = start.ToString();
-
-                    if (info.DurationYears > 0)
-                        ViewBag.EndYear = (start + info.DurationYears).ToString();
-                }
+                ViewBag.CourseDuration = info.DurationText;
+                ViewBag.StartYear = info.StartYear;
+                ViewBag.EndYear = info.EndYear;
             }
+
             return View(result);
         }
         public async Task<IActionResult> ProvisionalCertificate(int id)

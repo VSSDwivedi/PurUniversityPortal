@@ -33,8 +33,18 @@ namespace UniversityExamSystem.Models
     public class TranscriptInfo
     {
         public string? FacultyName { get; set; }
-        public int DurationYears { get; set; }
+        public decimal DurationYears { get; set; }
         public string? SessionName { get; set; }
+
+        public string DurationText => DurationYears > 0 ? $"{DurationYears:0.#} Years" : "";
+
+        public string StartYear =>
+            System.Text.RegularExpressions.Regex.Match(SessionName ?? "", @"\d{4}").Value;
+
+        public string EndYear =>
+            int.TryParse(StartYear, out var start) && DurationYears > 0
+                ? (start + (int)Math.Ceiling(DurationYears)).ToString()
+                : "";
     }
     public class Result
     {

@@ -144,7 +144,19 @@ namespace UniversityExamSystem.Controllers
                     r.GradeSheetQrCodeBase64 = _qrCodeService.GenerateQrCodeBase64(r.GradeSheetQrCode);
                 }
             }
+            var infos = new Dictionary<int, TranscriptInfo>();
+            foreach (var r in results)
+            {
+                var info = await _resultRepo.GetTranscriptInfoAsync(r.ResultId);
+                if (info != null) infos[r.ResultId] = info;
+            }
+            ViewBag.TranscriptInfos = infos;
 
+            // Photo ke liye (view ViewBag.StudentPhotos padhta hai, jo abhi set nahi ho raha)
+            ViewBag.StudentPhotos = results
+                .Where(r => !string.IsNullOrEmpty(r.RollNumber) && !string.IsNullOrEmpty(r.PhotoUrl))
+                .GroupBy(r => r.RollNumber!)
+                .ToDictionary(g => g.Key, g => g.First().PhotoUrl!);
             return View(results);
         }
     }

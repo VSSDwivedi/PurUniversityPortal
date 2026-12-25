@@ -5,10 +5,7 @@
     Layout = null;
     var gradeScales = ViewBag.GradeScales as List<GradeScale> ?? new List<GradeScale>();
     var photos = ViewBag.StudentPhotos as Dictionary<string, string>;  
-    string faculty = ViewBag.Faculty as string ?? "";        
-    string duration = ViewBag.CourseDuration as string ?? "";  
-    string startYear = ViewBag.StartYear as string ?? "";
-    string endYear = ViewBag.EndYear as string ?? "";
+    var infos = ViewBag.TranscriptInfos as Dictionary<int, TranscriptInfo>;
     string serialNo = ViewBag.SerialNo as string ?? "";       
     const double IntFull = 40, ExtFull = 60, PractFull = 100;
     const double PassPct = 0.5;         
@@ -229,8 +226,10 @@
             }
 
             .info-box td {
+                color: black;
                 padding: 6px 0;
                 vertical-align: top;
+                font-weight: 600;
             }
 
         .lbl {
@@ -341,11 +340,13 @@
                 border: 1px solid #000;
                 height: 19px;
                 text-align: center;
+                font-weight: 800;
                 padding: 7px 3px;
             }
 
                 .b-left td.h {
-                    font-weight: bold;
+                    font-weight: 700 !important;
+                    color: black;
                 }
 
         .b-right {
@@ -356,6 +357,7 @@
 
             .b-right .agg {
                 text-align: center;
+                font-weight: 700;
                 line-height: 1.2;
                 padding: 14px 3px;
                 border-bottom: 1.5px solid #000;
@@ -387,11 +389,12 @@
             .b-right td.k {
                 text-align: right;
                 width: 52%;
+                font-weight: 600;
             }
 
             .b-right td.v {
                 text-align: center;
-                font-weight: bold;
+                font-weight: 800;
             }
 
         .footer {
@@ -481,6 +484,12 @@
 
     @foreach (var r in Model)
     {
+        TranscriptInfo? info = null;
+        infos?.TryGetValue(r.ResultId, out info);
+        string faculty = info?.FacultyName ?? "";
+        string duration = info?.DurationText ?? "";
+        string startYear = info?.StartYear ?? "";
+        string endYear = info?.EndYear ?? "";
         double tIntFull = 0, tFinFull = 0, tIntPass = 0, tFinPass = 0, tIntObt = 0, tFinObt = 0, tTotObt = 0;
         foreach (var d in r.Details)
         {
@@ -533,21 +542,21 @@
                     <table>
                         <tr>
                             <td class="lbl">Student's Name</td>
-                            <td class="val" style="width:36%">@r.StudentName</td>
+                                <td class="val" style="width:36%;font-weight: 800;">@r.StudentName</td>
                             <td class="lbl">Registration No.</td>
-                            <td class="val">@r.RegistrationNumber</td>
+                                <td class="val" style="font-weight: 800;">@r.RegistrationNumber</td>
                         </tr>
                         <tr>
                             <td class="lbl">Campus</td>
-                            <td class="val">@r.CollegeName</td>
+                                <td class="val" style="font-weight: 800;">@r.CollegeName</td>
                             <td class="lbl">Faculty</td>
-                            <td class="val">@faculty</td>
+                                <td class="val" style="font-weight: 800;">@faculty</td>
                         </tr>
                         <tr>
                             <td class="lbl">Examination</td>
-                            <td class="val">@r.ProgramName (@r.ProgramCode) @* &ndash; @r.ExamName  (not in original) *@</td>
-                            <td class="lbl"><b>Course Duration</b></td>
-                            <td class="val">@duration</td>
+                                <td class="val" style="font-weight: 800;">@r.ProgramName (@r.ProgramCode) @* &ndash; @r.ExamName  (not in original) *@</td>
+                            <td class="lbl">Course Duration</td>
+                                <td class="val" style="font-weight: 800;">@duration</td>
                         </tr>
                     </table>
                 </div>
@@ -650,7 +659,7 @@
                 *@
                 <div class="footer z">
                     <div>
-                        Date of Issue: @issueDate.ToString("dd MMM., yyyy")
+                        Date of Issue: @issueDate.ToString("dd MMM yyyy")
                         @* QR code - not in original transcript
                     @if (!string.IsNullOrEmpty(Model.GradeSheetQrCodeBase64))
                     {

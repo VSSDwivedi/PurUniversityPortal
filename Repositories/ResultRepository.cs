@@ -124,7 +124,7 @@ namespace UniversityExamSystem.Repositories
                 r => new TranscriptInfo
                 {
                     FacultyName = r["FacultyName"] as string,
-                    DurationYears = r["DurationYears"] == DBNull.Value ? 0 : Convert.ToInt32(r["DurationYears"]),
+                    DurationYears = r["DurationYears"] == DBNull.Value ? 0 : Convert.ToDecimal(r["DurationYears"]),
                     SessionName = r["YearName"] as string
                 },
                 CommandType.Text,
